@@ -75,3 +75,10 @@ The menu-height follow-up was measured in both states: 380 px width and 544 px
 expanded depth with the bar enabled and disabled. The initial enabled-bar state
 was restored after testing. The menu uses the same layout height budget while
 the hidden-bar island still draws from the screen edge.
+
+## Shared background follow-up — 2026-11-26
+
+The live menu was visually checked in transparent mode. The live calendar was
+checked in glassy and opaque modes. All used the shared island host; the original
+`none` background was restored and test panels were closed. The packaged host
+uses the saved bar mode directly, avoiding delayed transparency initialization.

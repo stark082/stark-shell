@@ -9,6 +9,7 @@ Item {
     property real layoutStripHeight:stripHeight
     property real notchDepth:11
     property real closedWidth:186
+    readonly property string backgroundMode: bar.barConfig?.background ?? (bar.requestedTransparent ? "none" : bar.glassy ? "glassy" : "opaque")
     property bool opened:false
     property string page:""
     property string screenName:""
@@ -83,7 +84,7 @@ Item {
         BarShape {
             x:-parent.x;width:host.width;height:parent.height
             barHeight:host.stripHeight;corner:0
-            backgroundColor:host.opened?host.bar.background:(host.bar.transparent?"transparent":host.bar.glassy?host.bar.glassBackground:host.bar.background)
+            backgroundColor:host.backgroundMode === "none" ? "transparent" : host.backgroundMode === "glassy" ? host.bar.glassBackground : host.bar.background
             drawers:[{center:width/2,width:host.drawnWidth,hang:host.drawnHang}]
         }
     }

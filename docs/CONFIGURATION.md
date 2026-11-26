@@ -113,3 +113,11 @@ otherwise unavailable host falls back to the native standalone menu.
 Island shoulders and lower corners follow Omarchy's global window rounding:
 rounded windows use rounded joins; square windows use sharp joins. The slope
 angle and straight outer ends of the full-width bar remain unchanged.
+
+## Shared island background
+
+The expanded menu and all integrated island panels follow the saved bar background
+mode: `none` is transparent, `glassy` uses the bar's translucent background and
+blur, and `opaque` uses its theme background. Opening a panel no longer forces an
+opaque island fill. Individual buttons and selected rows keep their normal state
+colors.
