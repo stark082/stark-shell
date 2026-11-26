@@ -38,4 +38,5 @@
 - Match island shoulder/lower-corner rounding to Omarchy window rounding.
 - Keep menu sizing identical with the bar enabled or hidden.
 - Make expanded island panels follow the bar background mode: transparent, glassy or opaque.
+- Disable the menu's top and bottom scroll-fade overlays without changing scrolling.
 - Document the runtime acceptance work still required for the packaged release.

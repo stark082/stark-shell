@@ -352,7 +352,7 @@
         "Menu.qml": {
           "source": "shell/plugins/menu/Menu.qml",
           "source_sha256": "f76b25be69e80fbb139d29ca8e4bca8a98078f559d203750c3ced0f86f6d5f21",
-          "sha256": "f92baf2660c9214fff143001f5cc75b1e37f3e9a7008312a173cb0bfc32eb9ca",
+          "sha256": "72cb38a23ea37a146d5cae9998de1bf53c290a2de91023f1de94acbcdd24c8f4",
           "executable": false,
           "patch": "patches/stark.menu/Menu.qml.patch"
         },
