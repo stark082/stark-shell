@@ -125,7 +125,7 @@ colors.
 ## Bluetooth connection notices
 
 With the Bluetooth and island components enabled, a newly connected device shows
-a small notice in the notch for 3.5 seconds. The name is bounded and rendered as
+a small notice in the notch for 2.5 seconds. The name is bounded and rendered as
 plain text. Notifications are event-driven through Quickshell's BlueZ device list;
 there is no polling or extra shell instance.
 
