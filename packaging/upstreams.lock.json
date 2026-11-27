@@ -114,7 +114,7 @@
         },
         "NotchHost.qml": {
           "overlay": "overlays/stark.bar/NotchHost.qml",
-          "sha256": "b92c6f7bcda74ecc9a521c20d48e0776a73ea6bd33ee79a588e0ac1806ac410c",
+          "sha256": "2d15fff2c341702d99e016b215c9c61dee0f4ab1343151f55d6bf99ea8681739",
           "executable": false
         },
         "Slant.js": {

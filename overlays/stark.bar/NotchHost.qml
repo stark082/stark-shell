@@ -27,7 +27,7 @@ Item {
         noticeActive=true;noticeDismiss.restart();
     }
     function dismissNotice(){noticeActive=false;noticeDismiss.stop();Qt.callLater(showNextNotice)}
-    Timer {id:noticeDismiss;interval:2500;onTriggered:host.dismissNotice()}
+    Timer {id:noticeDismiss;interval:1300;onTriggered:host.dismissNotice()}
     Connections {
         target:host
         function onOpenedChanged(){
