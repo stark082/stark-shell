@@ -97,7 +97,7 @@
         "Bar.qml": {
           "source": "shell/plugins/bar/Bar.qml",
           "source_sha256": "865998cec3114a395e130e1ff16f92486c3fad8da59400035b95c11522c2b235",
-          "sha256": "209a71e33ebf1575fa38f9a58973998794ee91238d82dceb1e0e200b3b28c131",
+          "sha256": "1d0d31fa5a9ac1a7f5b6ae47d2ab049f0b615f99eae1bb0b1482d97237582616",
           "executable": false,
           "patch": "patches/stark.bar/Bar.qml.patch"
         },
@@ -114,7 +114,7 @@
         },
         "NotchHost.qml": {
           "overlay": "overlays/stark.bar/NotchHost.qml",
-          "sha256": "08c14fc1f2677e851b97eb68b2a09c9f941dee5c4302d96f1576e45a4b31252c",
+          "sha256": "0bf6d5f591d2cb55802dd89c8e89bcbc112d0d7f2c74937a24b868eb8a6edab1",
           "executable": false
         },
         "Slant.js": {
@@ -176,7 +176,7 @@
         },
         "menu-bridge/Bridge.qml": {
           "overlay": "overlays/stark.bar/menu-bridge/Bridge.qml",
-          "sha256": "1496759e665432cc278dfc5e7affe0bcdcf6c1221b2c1fe356176b3efb9eb0a6",
+          "sha256": "56cf6dafd853a14f73d763784f9ac3b4a95fb6ec2a7640765d9b90c3e7e65299",
           "executable": false
         },
         "menu-bridge/qmldir": {
@@ -520,13 +520,38 @@
         "Panel.qml": {
           "source": "shell/plugins/panels/bluetooth/Panel.qml",
           "source_sha256": "1e03d3ae942f4fe095a57252d1f8253a4de269428bc5444b75ac30da84e1b269",
-          "sha256": "e2cf2878dce8a0de154b5acbb4f6e95a6e9c48d67898b69091376eb2f2317674",
+          "sha256": "1bdf19493220026186799df777d1b78f4323dd192a71896dcd7979d63b8e847e",
           "executable": false,
           "patch": "patches/stark.bluetooth/Panel.qml.patch"
         },
         "manifest.json": {
           "overlay": "overlays/stark.bluetooth/manifest.json",
-          "sha256": "5e0fd27ef98b7ad0502aa0f7b3f665919ab83cbd371019e7ba34f677ad656ac5",
+          "sha256": "a5b77f2ae6d38c56ac2bda3fa6e4d0f1e34f51f22ef8f64620ce82037332f77f",
+          "executable": false
+        },
+        "events/qmldir": {
+          "overlay": "overlays/stark.bluetooth/events/qmldir",
+          "sha256": "8dbb30ce41bd5cf9273097d8fcb03fba4db62d520ae613358416aa7f8ce89542",
+          "executable": false
+        },
+        "events/Model.js": {
+          "overlay": "overlays/stark.bluetooth/events/Model.js",
+          "sha256": "2e6ba67b67466ea9cf28c3ada3877211a0cb483fe70d6924ce58313f559133ac",
+          "executable": false
+        },
+        "events/BluetoothEvents.qml": {
+          "overlay": "overlays/stark.bluetooth/events/BluetoothEvents.qml",
+          "sha256": "917b52cebb7bad3aa4f4b82f9bfef085c216d5718cf87032a4f20d70867e21cb",
+          "executable": false
+        },
+        "events/LICENSE": {
+          "overlay": "overlays/stark.bluetooth/events/LICENSE",
+          "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+          "executable": false
+        },
+        "events/UPSTREAM-MIT.txt": {
+          "overlay": "overlays/stark.bluetooth/events/UPSTREAM-MIT.txt",
+          "sha256": "df161b13fdb27f867805ca508c49fedce6f487495f882595f6a5aaa1322a35c5",
           "executable": false
         }
       },
@@ -536,7 +561,11 @@
         "license": "MIT",
         "modified_files": [
           "Panel.qml",
-          "manifest.json"
+          "manifest.json",
+          "events/qmldir",
+          "events/Model.js",
+          "events/BluetoothEvents.qml",
+          "events/LICENSE"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
         "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"

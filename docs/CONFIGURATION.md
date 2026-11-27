@@ -121,3 +121,29 @@ mode: `none` is transparent, `glassy` uses the bar's translucent background and
 blur, and `opaque` uses its theme background. Opening a panel no longer forces an
 opaque island fill. Individual buttons and selected rows keep their normal state
 colors.
+
+## Bluetooth connection notices
+
+With the Bluetooth and island components enabled, a newly connected device shows
+a small notice in the notch for 3.5 seconds. The name is bounded and rendered as
+plain text. Notifications are event-driven through Quickshell's BlueZ device list;
+there is no polling or extra shell instance.
+
+Devices already connected at shell startup are not announced. Reconnecting later
+produces a new notice. A notice waits if a panel is open or the host is hidden by
+fullscreen, and it does not grab keyboard focus. It also works while the bar is
+disabled: only the temporary notice island appears. At most eight notices are
+queued; clicking a notice dismisses it.
+
+Read-only tracker diagnostics:
+
+```bash
+omarchy-shell omarchy.bluetooth connectionStatus
+```
+
+This reports whether startup tracking is armed and the current connected-device
+count. To preview the notice without connecting or disconnecting hardware:
+
+```bash
+omarchy-shell stark.integrations previewBluetooth 'Bluetooth notification preview'
+```

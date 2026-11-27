@@ -41,3 +41,8 @@ acceptance matrix. Do not invent a source commit for an unversioned archive.
 The System Monitor adaptation additionally disables privileged Asahi fan-control
 invocation for the portable first release. Sensor display remains read-only; no
 fan-control daemon, sudo policy or system-wide helper is installed.
+
+The Bluetooth adaptation now includes original GPL-3.0-only event-tracking helpers
+and connection notices. Its manifest reflects the combined GPL distribution; the
+original Omarchy MIT notice is retained in `events/UPSTREAM-MIT.txt`. Native BlueZ
+objects are reduced to primitive snapshots before transition detection.

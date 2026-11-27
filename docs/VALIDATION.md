@@ -82,3 +82,18 @@ The live menu was visually checked in transparent mode. The live calendar was
 checked in glassy and opaque modes. All used the shared island host; the original
 `none` background was restored and test panels were closed. The packaged host
 uses the saved bar mode directly, avoiding delayed transparency initialization.
+
+## Bluetooth connection notices — 2026-11-27
+
+Preview events were verified on the live shell: 320 x 74 px notice, 3.5-second
+auto-dismiss, delivery after an open menu closes, and operation with the bar hidden.
+The original bar state was restored. Startup did not announce existing devices.
+The tracker was checked through its read-only IPC status. No radio toggle or
+manual device disconnection was used for testing; a real disconnect/reconnect
+cycle remains unverified.
+
+Thirteen Node regression cases cover startup suppression, new/repeated/reconnected
+devices, simultaneous connections, renames, QML array-like collections, malformed
+objects, deduplication, bounded names, markup-shaped input and plain-text sinks.
+The affected island and Bluetooth plugins pass native validation and five changed
+QML files pass Qt syntax parsing.

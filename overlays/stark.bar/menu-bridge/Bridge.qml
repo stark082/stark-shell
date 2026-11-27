@@ -12,4 +12,11 @@ QtObject {
         host=hosts.find(h=>h.screenName===name && h.bar.position==="top") ?? hosts.find(h=>h.bar.position==="top") ?? null;
         return host;
     }
+    function notifyBluetooth(name){
+        const focused=Hyprland.focusedMonitor?.name ?? "";
+        const target=hosts.find(h=>h.screenName===focused && h.bar.position==="top") ?? hosts.find(h=>h.bar.position==="top");
+        if(!target)return false;
+        target.notifyBluetooth(name);return true;
+    }
+
 }

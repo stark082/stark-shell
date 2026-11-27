@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add Bluetooth connection notifications inside the notch, with 3.5-second auto-dismiss, startup deduplication, and queued delivery while a panel is open.
+
 ## Unreleased local installation integration
 
 - Add minimal, standard, complete and custom CLI modes; no-argument terminal wizard.

@@ -9,4 +9,4 @@ else
   printf '%s\n' 'ShellCheck not installed; Bash syntax checks ran. CI requires ShellCheck.'
 fi
 python3 -m unittest discover -s tests -p 'test_*.py' -v
-if command -v node >/dev/null; then node tests/focus-model.test.js; fi
+if command -v node >/dev/null; then node tests/focus-model.test.js; node tests/bluetooth-events.test.js; fi

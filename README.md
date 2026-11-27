@@ -22,6 +22,7 @@ runtime acceptance pass is still required before calling it production-tested.
 - Preserves existing widget placement/settings when replacing their native clones.
 - Keeps Omarchy clipboard, reminders, tray, and other service-backed functionality
   with the native shell. No replacement keybindings are installed.
+- Bluetooth connection notices in the notch, with startup suppression and queued delivery.
 - Optional Shantell Sans font assets and isolated Hyprland animation overrides.
 - Backups, dry runs, source compatibility checks, receipts, rollback and conservative uninstall.
 

@@ -1,6 +1,6 @@
 --- Bar.qml
 +++ Bar.qml
-@@ -10,9 +10,17 @@
+@@ -10,9 +10,18 @@
  import qs.Commons as Commons
  import qs.Ui
  import "BarModel.js" as BarModel
@@ -10,15 +10,16 @@
    id: root
 +  ShellIpc {
 +    target:"stark.integrations"
++    function previewBluetooth(name:string):string {return Integration.Bridge.notifyBluetooth(name) ? "ok" : "unavailable"}
 +    function status():string {
 +      var host=Integration.Bridge.host
-+      return JSON.stringify({opened:host?.opened ?? false,page:host?.page ?? "",kind:host?.embeddedExtra?.embeddedKind ?? "",width:host?.drawnWidth ?? 0,height:host?.drawnHang ?? 0,contentInNotch:!!host?.embeddedExtra && host.extraSurface.children.length>0,visibleContents:host?host.extraSurface.children.filter(item=>item.visible).length:0,targetWidth:host?.panelWidth ?? 0,targetHeight:host?.hang ?? 0,calendarLayoutWidth:host?.calendarSurface.width ?? 0,calendarLayoutHeight:host?.calendarSurface.height ?? 0})
++      return JSON.stringify({noticeActive:host?.noticeActive ?? false,pendingNotices:host?.noticeQueue.length ?? 0,opened:host?.opened ?? false,page:host?.page ?? "",kind:host?.embeddedExtra?.embeddedKind ?? "",width:host?.drawnWidth ?? 0,height:host?.drawnHang ?? 0,contentInNotch:!!host?.embeddedExtra && host.extraSurface.children.length>0,visibleContents:host?host.extraSurface.children.filter(item=>item.visible).length:0,targetWidth:host?.panelWidth ?? 0,targetHeight:host?.hang ?? 0,calendarLayoutWidth:host?.calendarSurface.width ?? 0,calendarLayoutHeight:host?.calendarSurface.height ?? 0})
 +    }
 +  }
  
    // The omarchy-shell host injects omarchyPath from OMARCHY_PATH.
    property string omarchyPath: Quickshell.env("OMARCHY_PATH")
-@@ -76,7 +84,14 @@
+@@ -76,7 +85,14 @@
    // Resolves through fontconfig at paint time (Style.font.family defaults
    // to "monospace"), so changing the system font (via `omarchy-font-set`)
    // updates the bar without a reload.
@@ -34,7 +35,7 @@
    // Bound to the central Color singleton so the bar tracks shell.toml's
    // [bar] section. Property names kept for the rest of this file's bindings.
    property color themeForeground: Commons.Color.bar.text
-@@ -714,6 +729,7 @@
+@@ -714,6 +730,7 @@
  
    readonly property bool vertical: position === "left" || position === "right"
    readonly property int barSize: vertical ? Style.bar.sizeVertical : Style.bar.sizeHorizontal
@@ -42,7 +43,7 @@
  
    // Display cutouts (a camera notch) the platform's own package describes in
    // the fixed platform root, which no environment variable moves. Most machines
-@@ -1724,7 +1740,7 @@
+@@ -1724,7 +1741,7 @@
      // An explicit zone instead of Auto: the reserved area stays the strip's
      // thickness though the window spans its screen.
      exclusionMode: root.barHidden ? ExclusionMode.Ignore : ExclusionMode.Normal
@@ -51,7 +52,7 @@
  
      // While this window's widget or bar-move drag is live, the whole surface
      // takes input (mask below), so the pointer never leaves the bar surface
-@@ -1747,8 +1763,11 @@
+@@ -1747,8 +1764,11 @@
      // stays on screen: not the strip, however thick a notch floor makes it,
      // nor the clear rest that a drag takes input on.
      readonly property real parkDistance: root.vertical ? implicitWidth : implicitHeight
@@ -64,7 +65,7 @@
        bottom: root.barHidden && root.position === "bottom" ? -barWindow.parkDistance : 0
        left: root.barHidden && root.position === "left" ? -barWindow.parkDistance : 0
        right: root.barHidden && root.position === "right" ? -barWindow.parkDistance : 0
-@@ -1813,20 +1832,35 @@
+@@ -1813,20 +1833,35 @@
      // every layer on the monitor back above whenever a window on any other
      // workspace leaves fullscreen, or the layer remaps. The invisible strip
      // would then take the clicks meant for the top of the fullscreen window.
@@ -101,7 +102,7 @@
  
        x: root.position === "right" ? parent.width - barWindow.thickness : 0
        y: root.position === "bottom" ? parent.height - barWindow.thickness : 0
-@@ -1835,6 +1869,7 @@
+@@ -1835,6 +1870,7 @@
  
        Rectangle {
          anchors.fill: parent
@@ -109,7 +110,7 @@
          color: root.transparent ? "transparent" : (root.glassy ? root.glassBackground : root.background)
        }
  
-@@ -2361,7 +2396,8 @@
+@@ -2361,7 +2397,8 @@
        pool: sections.pool
        active: sections.active
        fixedEdge: sections.besideRight ? "end" : "center"

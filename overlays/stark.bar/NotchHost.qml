@@ -13,6 +13,30 @@ Item {
     property bool opened:false
     property string page:""
     property string screenName:""
+    property bool noticeActive:false
+    property string noticeDevice:""
+    property var noticeQueue:[]
+    function notifyBluetooth(name){
+        var text=String(name || "Bluetooth device").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,120) || "Bluetooth device";
+        noticeQueue=noticeQueue.slice(-7).concat([text]);
+        showNextNotice();
+    }
+    function showNextNotice(){
+        if(opened || noticeActive || !visible || !noticeQueue.length)return;
+        noticeDevice=noticeQueue[0];noticeQueue=noticeQueue.slice(1);
+        noticeActive=true;noticeDismiss.restart();
+    }
+    function dismissNotice(){noticeActive=false;noticeDismiss.stop();Qt.callLater(showNextNotice)}
+    Timer {id:noticeDismiss;interval:3500;onTriggered:host.dismissNotice()}
+    Connections {
+        target:host
+        function onOpenedChanged(){
+            if(host.opened){host.noticeActive=false;noticeDismiss.stop()}
+            else Qt.callLater(host.showNextNotice)
+        }
+        function onVisibleChanged(){if(host.visible)Qt.callLater(host.showNextNotice)}
+    }
+
     property var embeddedMenu:null
     property var embeddedCalendar:null
     property bool calendarRevealed:false
@@ -64,12 +88,12 @@ Item {
 
 
 
-    property real panelWidth: opened ? (page==="extra" ? (embeddedExtra?.embeddedWidth ?? 380)+40 : page==="audio" ? (embeddedAudio?.embeddedWidth ?? 380)+40 : page==="weather" ? (embeddedWeather?.embeddedWidth ?? 480)+40 : page==="calendar" ? (embeddedCalendar?.embeddedWidth ?? 560)+40 : page==="menu" ? Math.max(380,(embeddedMenu?.cardWidth ?? 300)+40) : closedWidth) : closedWidth
-    property real hang: opened ? Math.min((page==="extra"?(embeddedExtra?.embeddedHeight ?? 400)+16:page==="audio"?(embeddedAudio?.embeddedHeight ?? 400)+16:page==="weather"?(embeddedWeather?.embeddedHeight ?? 400)+16:page==="calendar"?(embeddedCalendar?.embeddedHeight ?? 400)+16:page==="menu"?(embeddedMenu?.cardHeight ?? 300)+16:notchDepth),height-stripHeight-24) : (bar.barHidden ? 0 : notchDepth)
+    property real panelWidth: opened ? (page==="extra" ? (embeddedExtra?.embeddedWidth ?? 380)+40 : page==="audio" ? (embeddedAudio?.embeddedWidth ?? 380)+40 : page==="weather" ? (embeddedWeather?.embeddedWidth ?? 480)+40 : page==="calendar" ? (embeddedCalendar?.embeddedWidth ?? 560)+40 : page==="menu" ? Math.max(380,(embeddedMenu?.cardWidth ?? 300)+40) : closedWidth) : (noticeActive ? Math.min(width-16,Math.max(320,closedWidth)) : closedWidth)
+    property real hang: opened ? Math.min((page==="extra"?(embeddedExtra?.embeddedHeight ?? 400)+16:page==="audio"?(embeddedAudio?.embeddedHeight ?? 400)+16:page==="weather"?(embeddedWeather?.embeddedHeight ?? 400)+16:page==="calendar"?(embeddedCalendar?.embeddedHeight ?? 400)+16:page==="menu"?(embeddedMenu?.cardHeight ?? 300)+16:notchDepth),height-stripHeight-24) : (noticeActive ? Math.min(74,Math.max(0,height-stripHeight-24)) : bar.barHidden ? 0 : notchDepth)
     property real drawnWidth:panelWidth
     property real drawnHang:hang
-    Behavior on drawnWidth { NumberAnimation { duration:Style.duration(host.opened?180:120);easing.type:Easing.OutCubic } }
-    Behavior on drawnHang { NumberAnimation { duration:Style.duration(host.opened?180:120);easing.type:Easing.OutCubic } }
+    Behavior on drawnWidth { NumberAnimation { duration:Style.duration(host.opened || host.noticeActive ? 180 : 120);easing.type:Easing.OutCubic } }
+    Behavior on drawnHang { NumberAnimation { duration:Style.duration(host.opened || host.noticeActive ? 180 : 120);easing.type:Easing.OutCubic } }
     property alias notchInput:hit
     function close(){closeExtra();if(embeddedAudio?.opened)embeddedAudio.close();if(embeddedWeather?.opened)embeddedWeather.close();if(embeddedCalendar?.opened)embeddedCalendar.close();if(embeddedMenu?.opened)embeddedMenu.close();opened=false;page=""}
     onOpenedChanged:{if(opened){forceActiveFocus();bar.requestPopout(host)}else{closeExtra();if(embeddedAudio?.opened)embeddedAudio.close();if(embeddedWeather?.opened)embeddedWeather.close();if(embeddedCalendar?.opened)embeddedCalendar.close();if(embeddedMenu?.opened)embeddedMenu.close();bar.releasePopout(host);page=""}}
@@ -137,4 +161,31 @@ Item {
         visible:host.opened && host.page==="extra"
         clip:true
     }
+    Item {
+        x:(parent.width-host.drawnWidth)/2+20;y:host.stripHeight+12
+        width:Math.max(0,host.drawnWidth-40);height:Math.max(0,host.drawnHang-24)
+        visible:host.noticeActive && !host.opened
+        clip:true
+        Text {
+            textFormat:Text.PlainText
+            text:"󰂱";font.family:host.bar.fontFamily;font.pixelSize:24
+            color:Color.accent;anchors.left:parent.left;anchors.verticalCenter:parent.verticalCenter
+        }
+        Column {
+            x:40;anchors.verticalCenter:parent.verticalCenter;width:Math.max(0,parent.width-40);spacing:3
+            Text {
+                textFormat:Text.PlainText
+                text:I18n.t("bluetooth.connected");font.family:host.bar.fontFamily;font.pixelSize:Style.font.bodySmall
+                color:host.bar.barForeground
+            }
+            Text {
+                textFormat:Text.PlainText
+                text:host.noticeDevice;elide:Text.ElideRight;width:parent.width
+                font.family:host.bar.fontFamily;font.pixelSize:Style.font.body
+                font.weight:Font.DemiBold;color:host.bar.barForeground
+            }
+        }
+        MouseArea {anchors.fill:parent;cursorShape:Qt.PointingHandCursor;onClicked:host.dismissNotice()}
+    }
+
 }

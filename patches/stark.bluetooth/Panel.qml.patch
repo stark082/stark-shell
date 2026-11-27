@@ -1,9 +1,10 @@
 --- Panel.qml
 +++ Panel.qml
-@@ -8,9 +8,40 @@
+@@ -8,9 +8,41 @@
  import qs.Commons
  import qs.Commons as Commons
  import "Model.js" as Model
++import "events" as ConnectionEvents
 +import "../stark.bar/menu-bridge" as Integration
  
  Panel {
@@ -41,7 +42,16 @@
    moduleName: "omarchy.bluetooth"
    ipcTarget: "omarchy.bluetooth"
    // manageIpc: false so this panel can own the single IpcHandler the target
-@@ -407,6 +438,7 @@
+@@ -23,6 +55,8 @@
+   property var pendingActions: ({})
+ 
+   readonly property var adapter: Bluetooth.defaultAdapter
++  readonly property var connectionEvents: ConnectionEvents.BluetoothEvents
++  Component.onCompleted: root.connectionEvents.reconcile()
+ 
+   // True while this instance owes BlueZ a StopDiscovery: set when it starts
+   // discovery (or opens onto a session already running) and cleared once
+@@ -407,6 +441,7 @@
    }
  
    onOpenedChanged: {
@@ -49,7 +59,7 @@
      if (opened) {
        // Adopt a discovery session that is already running — a popout handoff
        // from another monitor, or one leaked by an instance that could not
-@@ -419,6 +451,9 @@
+@@ -419,6 +454,9 @@
        actionFocused = false
        cursorActive = false
      }
@@ -59,7 +69,15 @@
    }
  
    // Another per-monitor instance of this widget whose panel is open, if any.
-@@ -665,8 +700,9 @@
+@@ -647,6 +685,7 @@
+     function hide() { root.close() }
+     function toggle() { root.toggle() }
+     function toggleBluetooth() { root.toggleBluetooth() }
++    function connectionStatus(): string { return JSON.stringify({armed:root.connectionEvents.armed,connected:Object.keys(root.connectionEvents.current).length}) }
+   }
+ 
+   BarIconButton {
+@@ -665,8 +704,9 @@
      anchorItem: button
      owner: root
      bar: root.bar
