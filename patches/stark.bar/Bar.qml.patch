@@ -65,7 +65,7 @@
        bottom: root.barHidden && root.position === "bottom" ? -barWindow.parkDistance : 0
        left: root.barHidden && root.position === "left" ? -barWindow.parkDistance : 0
        right: root.barHidden && root.position === "right" ? -barWindow.parkDistance : 0
-@@ -1813,20 +1833,35 @@
+@@ -1813,20 +1833,38 @@
      // every layer on the monitor back above whenever a window on any other
      // workspace leaves fullscreen, or the layer remaps. The invisible strip
      // would then take the clicks meant for the top of the fullscreen window.
@@ -75,7 +75,8 @@
  
      Region {
        id: stripInputRegion
-       item: barStrip
+-      item: barStrip
++      item: root.barHidden ? null : barStrip
 +      Region { item: notchHost.notchInput }
      }
  
@@ -98,11 +99,14 @@
      // The bar itself, along its screen edge.
      Item {
        id: barStrip
-+      visible: !root.barHidden
++      // Hiding this parent clears ModuleList's visible model and destroys the
++      // panel IPC handlers. Keep the slots mounted while the strip is parked.
++      opacity: root.barHidden ? 0 : 1
++      enabled: !root.barHidden
  
        x: root.position === "right" ? parent.width - barWindow.thickness : 0
        y: root.position === "bottom" ? parent.height - barWindow.thickness : 0
-@@ -1835,6 +1870,7 @@
+@@ -1835,6 +1873,7 @@
  
        Rectangle {
          anchors.fill: parent
@@ -110,7 +114,7 @@
          color: root.transparent ? "transparent" : (root.glassy ? root.glassBackground : root.background)
        }
  
-@@ -2361,7 +2397,8 @@
+@@ -2361,7 +2400,8 @@
        pool: sections.pool
        active: sections.active
        fixedEdge: sections.besideRight ? "end" : "center"

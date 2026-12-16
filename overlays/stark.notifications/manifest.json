@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "stark.notifications",
+  "name": "Stark Notification Island",
+  "version": "0.2.1",
+  "author": "Omarchy",
+  "description": "Notification daemon: grouped stacks, inline actions, Do Not Disturb, and history",
+  "kinds": [
+    "service"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml"
+  },
+  "license": "MIT",
+  "omarchy": {
+    "clonedFrom": "omarchy.notifications"
+  }
+}

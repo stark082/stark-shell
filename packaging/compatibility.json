@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "shared": {
+    "shell/Commons": "08cd32dc401ac4f36354cbb77b29e82957024b040f7b039fb95f8234b600ba92",
+    "shell/Ui": "f19441846c9e2314c30edbf67644f30b74277ba9d991e50ea2db2ec082f23db8",
+    "shell/services": "9e7c18e58b82b42a722cf783cb1f60100f2e36b79d2ba21d33296c1ee8ce8ce8",
+    "shell/shell.qml": "d6d99af10ca020ca2c578bc7f67bf674d954efc206012a71af6769c662c37c37"
+  },
+  "components": {
+    "visualizer": {
+      "content": "7f58ff9eb6fce432c3c9d687088a774629efa10371cd9865b2ec9bfd40b78aef",
+      "inputs": {},
+      "contract": 1,
+      "transitions": [],
+      "requires": {},
+      "version": "0.1.0"
+    },
+    "island": {
+      "content": "912c1786981e2bb842b9c35e2b1ed37693def5d63dc5cba9bb93fef915e20c06",
+      "inputs": {
+        "shell/plugins/bar": "573e3de01b9d048b9af37d1c3e8f34bc5029e448ba6f674dfcbc365fab8d651d"
+      },
+      "contract": 1,
+      "transitions": [
+        {
+          "from": "acfc13a18f7b29c43b5744ed6789cc10bc82df09f96673ee5a4b60eadd680100",
+          "to": "e66e5f679eccd1aaf927b90a54cfe6f270756e5bfd5cfb39f185f631623adc9f",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Report a lost Bluetooth device through the existing 1.5-second island notice queue."
+        },
+        {
+          "to": "702620e4bf3e16cac33649d656da41bd8c5bb831beb69d8cee79724184568b0a",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Optional ordinary notification presenter in the island.",
+          "from": "e66e5f679eccd1aaf927b90a54cfe6f270756e5bfd5cfb39f185f631623adc9f"
+        },
+        {
+          "from": "702620e4bf3e16cac33649d656da41bd8c5bb831beb69d8cee79724184568b0a",
+          "to": "d70d96b67f2546ac9bfeda992b6eec5daf43720b33966d8e368337d5e818897d",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Keep panel shortcut handlers mounted when the bar strip is hidden and exclude the strip from input."
+        }
+      ],
+      "requires": {},
+      "version": "0.1.4"
+    },
+    "launcher": {
+      "content": "e34f472bbe6e0933275c10a315becfdf0b1b5a5c23666027846755f4d59eb33a",
+      "inputs": {
+        "shell/plugins/menu": "4977afb2dfc89337f49c8464ece822e189d7201c44c73afcde4b303e84ed3a0f"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "calendar": {
+      "content": "1faa576ff08e7774f4c0bbe17a8dd68d6d47b45cad66dc93e4ff932db634aa6d",
+      "inputs": {
+        "shell/plugins/panels/clock": "4222fc663d5a3cfcba06888bec8a285fbf495e45196e0796184b0922599e74f3"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "audio": {
+      "content": "5a30eeb7c3ec65828cc9127d89e30d676b28b533868f29f302c6979343f727d0",
+      "inputs": {
+        "shell/plugins/panels/audio": "7fa4fd2d138d01cf418df9d09b6b044d54010e4aab7b696c31383e9f26ce2e49"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "network": {
+      "content": "390a94720828af70b686a77c82d147dcb236c3d62a7c3793bb82871bf4fc2902",
+      "inputs": {
+        "shell/plugins/panels/network": "62aa8702260b6988e7b6907efe3a01a74085be2c7e6e9ed9221642a1bfff2c54"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "bluetooth": {
+      "content": "469ddd24e99ef6aaf58387a57010dcaed37c71438235fbe379216065c699a2fc",
+      "inputs": {
+        "shell/plugins/panels/bluetooth": "92e1c2dcf3b7d6ff23237bc6145524415f6b07a866f2528c1b60510fd225fc9b"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "display": {
+      "content": "9bdd70a08177b8ee1152d41a5b7e61f6ce4cb292e6b488b2bb695abdac96469d",
+      "inputs": {
+        "shell/plugins/panels/monitor": "9ec9c1c0d7d1e2b79228ecd9b60b693b7d62abad74c447a7fdc3076ef1b1ffeb"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "battery": {
+      "content": "784faa656f15d991c05e166655b1e814ff783a0f77f3af8b46327a2bea04692f",
+      "inputs": {
+        "shell/plugins/panels/power": "b5b9ac92e64044f85ad0c9fe7ae4bfd471b6127a8f253745145de2789773e629"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "weather": {
+      "content": "c608022d088f37b63ee9c2c0dfbe269382b8152ff3e48d6de681ec548d838549",
+      "inputs": {
+        "shell/plugins/panels/weather": "5af9ad143df844c319efda0c31ed6b60df03b71c5b43d1af471af692ff50549f"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "world-clock": {
+      "content": "65ea16f227d4e6dece835132b8e48e831b0049aa4727d4f3ee23e71aa3d29d9f",
+      "inputs": {
+        "shell/plugins/panels/elsewhen": "740f5cb5047543462bee126bbaae1fa14cbc699abd0ae1f0ab5fa7670debba70"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "agents": {
+      "content": "f09a7a2d78e335fd4f7a6a991ef6dad4357ec0610853389a8f6cb8546e010b2c",
+      "inputs": {
+        "shell/plugins/agents": "ec06d72c538db8eb18a453444c9fa1646c54986774a78721e6a58711a70cd01d"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "wifiqr": {
+      "content": "1637cbc06fe117ff40640654c4bbe208872c417cbc11be203ea85240112bf4ee",
+      "inputs": {
+        "shell/plugins/panels/wifiqr": "756ecbadca01ed85928283d50b472cf7bb2ba6a3beb2fdfc83ae05b31709e8db"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "system-monitor": {
+      "content": "c76f3064994da7841bec08b33e32693f7ff430d72d15937f617d6b4de2e0bff2",
+      "inputs": {},
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.1.0"
+    },
+    "notifications": {
+      "content": "d405f8afa493c809cf1aafa7f5ccdebd53c9d493718cffde6a03d9ebc4e02e55",
+      "inputs": {
+        "shell/plugins/notifications": "75d27bcc7862a5d428c86458a11af5054bc9ff0aaccfd64655a1cc46defdbca8"
+      },
+      "contract": 1,
+      "transitions": [],
+      "requires": {
+        "island": 1
+      },
+      "version": "0.2.1"
+    }
+  }
+}

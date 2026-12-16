@@ -147,3 +147,11 @@ count. To preview the notice without connecting or disconnecting hardware:
 ```bash
 omarchy-shell stark.integrations previewBluetooth 'Bluetooth notification preview'
 ```
+
+### Desktop notifications in the island
+
+The optional notifications component adapts Omarchy's notification service. On a managed installation, preview it with `./install.sh --components notifications --dry-run`. Enabling `stark.notifications` uses Omarchy's clone mechanism to switch the service owner. Disabling it with `omarchy plugin disable stark.notifications` restores the source plugin when the clone originally disabled it. Restart the shell after switching owners and check `omarchy-shell notifications ping`.
+
+Live notifications and history use Omarchy’s source-grouped cards inside the Stark top notch, including when the bar strip is hidden. Hover over a stack to fan it open. The deck has no wheel paging. Super+Ctrl+comma enables Omarchy’s keyboard controls. Use Up and Down to select a reachable card, Return to activate it, a number to invoke an action, Delete to dismiss it, or Escape to leave keyboard mode. Super+Shift+Alt+comma replays up to six saved alerts in the same stacks. Applications group by name and supported browser alerts group by website when the sender includes an origin.
+
+Wi-Fi connection notices and desktop notifications wait while another notch panel or Bluetooth notice is visible. Omarchy’s quiet policy, history retention and action handling remain in the notification service. Without a compatible Stark top notch the service uses Omarchy’s native notification surface. Run `omarchy-shell notifications probe` to inspect the active group count and whether the notch is displaying or waiting.

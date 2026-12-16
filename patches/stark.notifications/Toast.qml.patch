@@ -1,0 +1,25 @@
+--- Toast.qml
++++ Toast.qml
+@@ -19,6 +19,7 @@
+   property var row: ({})
+   property var place: ({ y: 0, scale: 1, opacity: 1, z: 1, front: true, hidden: false })
+   property var scene: null                   // owns the clock; without it the card stands still
++  property bool embedded: false
+   property bool expanded: false
+   property bool sole: false                  // the only card on screen
+   property bool paused: false
+@@ -225,8 +226,12 @@
+     height: body.height
+     radius: Style.cornerRadius
+     color: Commons.Color.notifications.background
+-    borderSpec: Border.surfaceSpec("notifications", "border", Commons.Color.notifications.border,
+-                                   Math.max(1, Style.space(2)))
++    borderSpec: {
++      const spec = Border.surfaceSpec("notifications", "border", Commons.Color.notifications.border,
++                                      Math.max(1, Style.space(2)))
++      // Keep the card insets while the notch draws the surrounding outline.
++      return card.embedded ? { color: "transparent", widths: spec.widths } : spec
++    }
+   }
+ 
+   // The keyboard's card is tinted with the theme's hover fill, buttons and all.

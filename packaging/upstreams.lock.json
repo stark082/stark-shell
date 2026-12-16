@@ -97,7 +97,7 @@
         "Bar.qml": {
           "source": "shell/plugins/bar/Bar.qml",
           "source_sha256": "865998cec3114a395e130e1ff16f92486c3fad8da59400035b95c11522c2b235",
-          "sha256": "1d0d31fa5a9ac1a7f5b6ae47d2ab049f0b615f99eae1bb0b1482d97237582616",
+          "sha256": "78d56cd27b6cf667cffb8d4ae7dbb0ec904ff423184b1cb852ee8d6395c1445f",
           "executable": false,
           "patch": "patches/stark.bar/Bar.qml.patch"
         },
@@ -114,7 +114,7 @@
         },
         "NotchHost.qml": {
           "overlay": "overlays/stark.bar/NotchHost.qml",
-          "sha256": "63b94521a09ae48573efb04af322eb2ffb2d188763b08fb340db2e6444976d02",
+          "sha256": "dfb7edd1df4220c46e682cdd834a7f1f5f8b7cc60d192829f49047756ab05198",
           "executable": false
         },
         "Slant.js": {
@@ -171,12 +171,12 @@
         },
         "manifest.json": {
           "overlay": "overlays/stark.bar/manifest.json",
-          "sha256": "accc7583c3fda3f81558a3e72a44e06e2fbac7cfb40cd6cddff0c279d5c8b68c",
+          "sha256": "e70263b3971c9986f416e21640ea03a7c786d79ab2f7d9022ece27d69c471d94",
           "executable": false
         },
         "menu-bridge/Bridge.qml": {
           "overlay": "overlays/stark.bar/menu-bridge/Bridge.qml",
-          "sha256": "56cf6dafd853a14f73d763784f9ac3b4a95fb6ec2a7640765d9b90c3e7e65299",
+          "sha256": "37a639250c37d360d1908242ec2c26535b4ed477b2f4f856a2595f7a97c0dc72",
           "executable": false
         },
         "menu-bridge/qmldir": {
@@ -1201,6 +1201,109 @@
         "purpose": "Theme-aware expanding island and shared native panel hosting",
         "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
       }
+    },
+    "notifications": {
+      "id": "stark.notifications",
+      "dependencies": [
+        "island"
+      ],
+      "files": {
+        "DeedButton.qml": {
+          "source": "shell/plugins/notifications/DeedButton.qml",
+          "source_sha256": "fea9d71bcb6cc6bb474a570a83cbf9f1017f552072b4f9cc074091640816b10a",
+          "sha256": "fea9d71bcb6cc6bb474a570a83cbf9f1017f552072b4f9cc074091640816b10a",
+          "executable": false
+        },
+        "Delivery.js": {
+          "source": "shell/plugins/notifications/Delivery.js",
+          "source_sha256": "f4f266e7bcf603ab9f34b276cfc1bf3a6eace6c0489189f09f21cc6d3cf43e5c",
+          "sha256": "f4f266e7bcf603ab9f34b276cfc1bf3a6eace6c0489189f09f21cc6d3cf43e5c",
+          "executable": false
+        },
+        "Detect.js": {
+          "source": "shell/plugins/notifications/Detect.js",
+          "source_sha256": "42343e92c35c34b9421eb0d641b218188aff4512b0f1aa02439bdc09e3f419c6",
+          "sha256": "42343e92c35c34b9421eb0d641b218188aff4512b0f1aa02439bdc09e3f419c6",
+          "executable": false
+        },
+        "Icons.js": {
+          "source": "shell/plugins/notifications/Icons.js",
+          "source_sha256": "84c2313a69abf2a9a19339bf0f79f223bcd31b6427e88425c34f8e009c9b7277",
+          "sha256": "84c2313a69abf2a9a19339bf0f79f223bcd31b6427e88425c34f8e009c9b7277",
+          "executable": false
+        },
+        "Layout.js": {
+          "source": "shell/plugins/notifications/Layout.js",
+          "source_sha256": "1e2d8090f8c02025f1a0ef087cb063b32bff9668aa03d6434f984b818bffa939",
+          "sha256": "1e2d8090f8c02025f1a0ef087cb063b32bff9668aa03d6434f984b818bffa939",
+          "executable": false
+        },
+        "Markup.js": {
+          "source": "shell/plugins/notifications/Markup.js",
+          "source_sha256": "97e37eb6e188a59df744aa135814c8cbb0257b01fa8c0ecb929f7c557aa77951",
+          "sha256": "97e37eb6e188a59df744aa135814c8cbb0257b01fa8c0ecb929f7c557aa77951",
+          "executable": false
+        },
+        "Security.js": {
+          "source": "shell/plugins/notifications/Security.js",
+          "source_sha256": "a36017c79810820a985dad06e38a2c9e547e8e650dec413b2f2cbecd063e5c95",
+          "sha256": "a36017c79810820a985dad06e38a2c9e547e8e650dec413b2f2cbecd063e5c95",
+          "executable": false
+        },
+        "Service.qml": {
+          "source": "shell/plugins/notifications/Service.qml",
+          "source_sha256": "35a5dfcad2687af5201bf9ec52faadad9b4a5000fb74e43756ed02299385c6b6",
+          "sha256": "32d0fca1a17475288b78826a16c5d7d06c41c455e314d9e906cf9e359c94aa2b",
+          "executable": false,
+          "patch": "patches/stark.notifications/Service.qml.patch"
+        },
+        "Store.js": {
+          "source": "shell/plugins/notifications/Store.js",
+          "source_sha256": "187240713ae27ee52f23d7b5516fb194456da9040845dc58c8a0434030c931a8",
+          "sha256": "187240713ae27ee52f23d7b5516fb194456da9040845dc58c8a0434030c931a8",
+          "executable": false
+        },
+        "Toast.qml": {
+          "source": "shell/plugins/notifications/Toast.qml",
+          "source_sha256": "abd059d05d46dc81e9d0247c647a521681ead91da03e2b9e6ee3c6bfbee3ad30",
+          "sha256": "55b0f762024dd37128c527d59d5b5c18dddbc0effe1bfe89b7b9bf0e3b02ba5f",
+          "executable": false,
+          "patch": "patches/stark.notifications/Toast.qml.patch"
+        },
+        "manifest.json": {
+          "overlay": "overlays/stark.notifications/manifest.json",
+          "sha256": "a944387041c13105e1dd4f06ee34b9e40616fbadf897712ae6ac6ca26d60671c",
+          "executable": false
+        },
+        "UPSTREAM-MIT.txt": {
+          "overlay": "licenses/Omarchy-MIT.txt",
+          "sha256": "df161b13fdb27f867805ca508c49fedce6f487495f882595f6a5aaa1322a35c5",
+          "executable": false
+        },
+        "IslandDetails.qml": {
+          "overlay": "overlays/stark.notifications/IslandDetails.qml",
+          "sha256": "e7c7d8c1624ea9d5f71127261589c00419781a65652877e1ae8b2e117744eda8",
+          "executable": false
+        },
+        "WifiNotices.qml": {
+          "overlay": "overlays/stark.notifications/WifiNotices.qml",
+          "sha256": "e0221b0cf604f062f7aa41e98dae7fe2288a3ec4705c03aafec3f1eec7e0e833",
+          "executable": false
+        }
+      },
+      "upstream": {
+        "repository": "https://github.com/omacom/omarchy",
+        "release": "Omarchy 4.5.0-3; notifications 2.0.0",
+        "license": "MIT",
+        "modified_files": [
+          "Service.qml",
+          "Toast.qml",
+          "manifest.json"
+        ],
+        "purpose": "Present the Omarchy source-grouped notification deck and its original input handlers inside the Stark notch.",
+        "constraints": "Pinned Omarchy notification service and Stark bar bridge"
+      },
+      "opt_in": true
     }
   }
 }

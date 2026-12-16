@@ -21,7 +21,9 @@ test('device names bounded and cleaned', () => {assert.equal(m.label('x'.repeat(
 test('markup stays literal', () => assert.equal(m.label('<img src="https://example.invalid/tracker">'),'<img src="https://example.invalid/tracker">'));
 test('new text sinks explicitly plain text', () => {
  const qml=fs.readFileSync(path.join(__dirname,'../overlays/stark.bar/NotchHost.qml'),'utf8');
- const notice=qml.slice(qml.indexOf('visible:host.noticeActive && !host.opened'));
+ const start=qml.indexOf('visible:host.showingNotice && !host.showingDeck && !host.opened');
+ assert.ok(start >= 0, 'compact notification view exists');
+ const notice=qml.slice(start);
  assert.equal((notice.match(/\bText\s*\{/g)||[]).length,3);
  assert.equal((notice.match(/textFormat:\s*Text\.PlainText/g)||[]).length,3);
 });

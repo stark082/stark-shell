@@ -12,13 +12,21 @@ def main():
     for path in files:
         json.loads(path.read_text())
     lock = json.loads((ROOT/'packaging/upstreams.lock.json').read_text())
+    from stark_compat import component_files, content_id
+    catalog = json.loads((ROOT/'packaging/compatibility.json').read_text())
+    assert catalog['schema'] == 1 and set(catalog['components']) == set(lock['components'])
     ids = set()
     for name, component in lock['components'].items():
         assert component['id'] not in ids, name
         ids.add(component['id'])
         manifest = json.loads((ROOT/component['files']['manifest.json']['overlay']).read_text())
         assert manifest['schemaVersion'] == 1 and manifest['id'] == component['id']
-        assert manifest['version'] == lock['release'], name
+        policy = catalog['components'][name]
+        assert manifest['version'] == policy['version'], name
+        assert policy['content'] == content_id(component_files(component)), name
+        assert set(policy['requires']) == set(component['dependencies']), name
+        for dep, version in policy['requires'].items():
+            assert catalog['components'][dep]['contract'] == version, name
         assert not manifest['id'].startswith('omarchy.')
         for entry in manifest['entryPoints'].values():
             assert entry in component['files'], (name, entry)

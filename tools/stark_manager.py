@@ -289,7 +289,7 @@ class Manager:
         if mode and mode != 'custom' and args.components is not None:
             raise Error('Choose either --mode or --components; use --mode custom with an explicit component list.')
         if mode == 'complete':
-            requested = list(self.lock['components'])
+            requested = [name for name, spec in self.lock['components'].items() if not spec.get('opt_in')]
         elif mode in PROFILES:
             requested = PROFILES[mode]
         else:
