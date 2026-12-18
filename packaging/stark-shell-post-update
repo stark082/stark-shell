@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Omarchy calls this before its AUR and boot-verification stages.
+set -eu
+umask 077
+events="${XDG_STATE_HOME:-$HOME/.local/state}/stark-shell/events"
+[[ -d $events && ! -L $events ]] || exit 0
+token="${STARK_OMARCHY_RUN:-manual}"
+[[ $token == manual || $token =~ ^[a-f0-9]{32}$ ]] || exit 1
+if ! mkdir -- "$events/$token" 2>/dev/null; then
+    [[ -d $events/$token && ! -L $events/$token ]] || exit 1
+fi
+

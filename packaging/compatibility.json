@@ -8,12 +8,21 @@
   },
   "components": {
     "visualizer": {
-      "content": "7f58ff9eb6fce432c3c9d687088a774629efa10371cd9865b2ec9bfd40b78aef",
+      "content": "62f7c55aea32b3d985ae7849a99e04acfb4249d509ab8b53a893054e85f967ee",
       "inputs": {},
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "7f58ff9eb6fce432c3c9d687088a774629efa10371cd9865b2ec9bfd40b78aef",
+          "to": "62f7c55aea32b3d985ae7849a99e04acfb4249d509ab8b53a893054e85f967ee",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Suspend CAVA and fallback analysis when no visible bar widget uses their samples."
+        }
+      ],
       "requires": {},
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "island": {
       "content": "912c1786981e2bb842b9c35e2b1ed37693def5d63dc5cba9bb93fef915e20c06",
@@ -99,16 +108,33 @@
       "version": "0.1.0"
     },
     "bluetooth": {
-      "content": "469ddd24e99ef6aaf58387a57010dcaed37c71438235fbe379216065c699a2fc",
+      "content": "0d9964b7a4e2a319f1df8742eac4a411d5ce7aac73a9de8598b437e5855ed706",
       "inputs": {
         "shell/plugins/panels/bluetooth": "92e1c2dcf3b7d6ff23237bc6145524415f6b07a866f2528c1b60510fd225fc9b"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "469ddd24e99ef6aaf58387a57010dcaed37c71438235fbe379216065c699a2fc",
+          "to": "d2eb6f217139404815d31da4a706913c9a7facfaf716c01111d6fe641a8c2227",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Read adapter power directly from BlueZ. Existing glyphs, layout and actions retained."
+        },
+        {
+          "from": "d2eb6f217139404815d31da4a706913c9a7facfaf716c01111d6fe641a8c2227",
+          "to": "0d9964b7a4e2a319f1df8742eac4a411d5ce7aac73a9de8598b437e5855ed706",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Report a lost Bluetooth device through the existing 1.5-second island notice queue."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.2"
     },
     "display": {
       "content": "9bdd70a08177b8ee1152d41a5b7e61f6ce4cb292e6b488b2bb695abdac96469d",

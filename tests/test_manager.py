@@ -2,7 +2,6 @@
 import argparse
 import copy
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -12,9 +11,9 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('stark_manager', ROOT / 'tools/stark_manager.py')
-stark = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(stark)
+import sys
+sys.path.insert(0, str(ROOT / 'tools'))
+import stark_manager as stark
 
 MOCK = r'''#!/usr/bin/env python3
 import json,os,sys
@@ -150,7 +149,7 @@ class ManagerTests(unittest.TestCase):
 
     def dependencies(self, args):
         version = stark.subprocess.CompletedProcess([], 0, stdout='4.5.0-3', stderr='')
-        with patch.object(stark, 'run', return_value=version):
+        with patch.object(stark, 'run', side_effect=lambda args, **kw: version if args == ['omarchy','version'] else stark.subprocess.CompletedProcess([], 1, stdout='', stderr='')):
             return self.manager.dependencies(args)
 
     def test_fresh_install_keeps_stock_bar(self):
@@ -482,13 +481,13 @@ class ManagerTests(unittest.TestCase):
                         self.dependencies(self.args(install_deps=True))
                 invoke.assert_not_called()
 
-    def test_dependency_install_runs_only_exact_pacman_command(self):
+    def test_dependency_install_delegates_to_omarchy(self):
         installed = False
         def which(name):
             return None if name == 'jq' and not installed else '/mock/'+name
         def install(command, check):
             nonlocal installed
-            self.assertEqual(command, ['sudo', 'pacman', '-S', '--needed', '--noconfirm', 'jq'])
+            self.assertEqual(command, ['omarchy', 'pkg', 'add', 'jq'])
             installed = True
             return stark.subprocess.CompletedProcess(command, 0)
         with patch.object(stark.shutil, 'which', side_effect=which):

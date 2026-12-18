@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/Harshith292002/omarchy-system-monitor",
+  "observed_commit": "2cbbbcc5e97096380a9935de08e4ba8a8adb840e",
+  "observed_version": "1.5.3",
+  "files": {
+    "Metrics.js": "99046f1ef825bcff81544aff0c9d6eaa45d0fcbac650443bf723875d58d480b9",
+    "Metrics.qml": "214c8c85534bdc790f6e9ba6f269d9e2983fc8a77caf550aec31e34f017a9906",
+    "Panel.qml": "078ed9d6d451eee65fe505b9841df3228376e114c650f35b6099598247837f3b",
+    "Sparkline.qml": "d4c6bde60eda857221f34491d06bc0ef2a083cb7d014d348d85dea412eb64b59",
+    "discover-sensors.sh": "237eb491dd046e3347699a7d2f1a0dd01de9abbc86cf4be08c2f1b20448d1e91",
+    "manifest.json": "2f92f0c5976ef476b3d14b9a08a2c6cfd8e867f5e69d32d80e0786d8b890f790"
+  }
+}

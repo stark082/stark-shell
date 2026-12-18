@@ -19,6 +19,16 @@ function snapshot(devices) {
 }
 function transition(previous, current, armed) {
   var before=previous || {}
-  return {snapshot:current, notices:armed ? Object.keys(current).filter(id=>!Object.prototype.hasOwnProperty.call(before,id)).map(id=>current[id]) : []}
+  var notices = []
+  var disconnected = []
+  if (armed) {
+    for (var id of Object.keys(before)) {
+      if (!Object.prototype.hasOwnProperty.call(current, id)) disconnected.push(before[id])
+    }
+    for (var address of Object.keys(current)) {
+      if (!Object.prototype.hasOwnProperty.call(before, address)) notices.push(current[address])
+    }
+  }
+  return {snapshot:current, notices:notices, disconnected:disconnected}
 }
 if (typeof module !== "undefined") module.exports={label,snapshot,transition}

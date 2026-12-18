@@ -9,7 +9,7 @@ Run `./install.sh` in a terminal for the wizard. Preview the main components and
 
 Standard selects the expanding island, launcher, calendar and visualizer. Shantell
 Sans is detected/installed, verified and applied to the island in the same operation.
-Missing dependencies require separate permission before sudo pacman is invoked.
+Missing dependencies require separate permission before omarchy pkg add is invoked.
 Never run the whole installer as root.
 
 See [the full guide](INSTALL.md) for modes, automation, optional animations,

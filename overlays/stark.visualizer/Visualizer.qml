@@ -13,12 +13,19 @@ Singleton {
     readonly property var activePlayer: players.find(p => p.isPlaying) ?? players[0] ?? null
     readonly property int count: 32
     readonly property bool wanted: (activePlayer?.isPlaying ?? false) && !locked
+    property var views: []
+    readonly property bool analyzing: wanted && views.some(view => view && view.analysisVisible)
+    function registerView(view) {
+        if (!views.includes(view)) views = views.concat([view])
+    }
+    function unregisterView(view) { views = views.filter(item => item !== view) }
+
     property bool cavaMissing: false
-    readonly property bool usingCava: wanted && !cavaMissing
+    readonly property bool usingCava: analyzing && !cavaMissing
     property var bars: []
 
     // Adapted from Vyntaris: native MPRIS and Omarchy lock state.
-    onWantedChanged: if (!wanted) bars = []
+    onAnalyzingChanged: if (!analyzing) bars = []
 
     Process {
         id: cava
@@ -27,23 +34,23 @@ Singleton {
             "command -v cava >/dev/null || exit 127; umask 077; f=$(mktemp \"${XDG_RUNTIME_DIR:-/tmp}/stark-shell-cava.XXXXXXXX\") || exit 1; trap 'rm -f -- \"$f\"' EXIT; trap 'exit 143' TERM; trap 'exit 130' INT; "
             + `printf '%s\\n' '[general]' 'bars = ${root.count}' 'framerate = 40' 'sensitivity = 90' `
             + `'[output]' 'method = raw' 'raw_target = /dev/stdout' 'data_format = ascii' 'ascii_max_range = 100' `
-            + `'bar_delimiter = 59' 'frame_delimiter = 10' '[smoothing]' 'noise_reduction = 70' > "$f"; cava -p "$f"`]
+            + `'bar_delimiter = 59' 'frame_delimiter = 10' '[smoothing]' 'noise_reduction = 70' > "$f"; exec 3<"$f" || exit 1; rm -f -- "$f"; exec cava -p /proc/self/fd/3`]
         stdout: SplitParser {
-            onRead: line => root.bars = line.split(";").filter(s => s !== "").map(v => Math.min(1, Number(v) / 100))
+            onRead: line => { if (root.analyzing) root.bars = line.split(";").filter(s => s !== "").map(v => Math.min(1, Number(v) / 100)) }
         }
-        onExited: code => { if (root.wanted && code !== 0) root.cavaMissing = true; }
+        onExited: code => { if (root.analyzing && code !== 0 && code !== 15 && code !== 143) root.cavaMissing = true; }
     }
 
     PwNodePeakMonitor {
         id: peaks
         node: Pipewire.defaultAudioSink
-        enabled: root.wanted && root.cavaMissing
+        enabled: root.analyzing && root.cavaMissing
     }
     property real phase: 0
     Timer {
         interval: 33
         repeat: true
-        running: root.wanted && root.cavaMissing
+        running: root.analyzing && root.cavaMissing
         onTriggered: {
             root.phase += 0.23;
             const p = Math.min(1, peaks.peak * 1.6);

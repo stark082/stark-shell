@@ -1,0 +1,32 @@
+name: Upstream compatibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: omacom/omarchy
+          path: .build/upstream/omarchy
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: vyntaris/vyntaris
+          path: .build/upstream/vyntaris
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Harshith292002/omarchy-system-monitor
+          path: .build/upstream/system-monitor
+          persist-credentials: false
+      - name: Compare upstream source without executing it
+        run: python3 -B tools/check_upstream.py --omarchy .build/upstream/omarchy --vyntaris .build/upstream/vyntaris --system-monitor .build/upstream/system-monitor
+

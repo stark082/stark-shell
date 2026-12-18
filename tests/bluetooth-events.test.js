@@ -10,7 +10,18 @@ const initial = m.snapshot([a]);
 test('startup remains quiet', () => assert.deepEqual(m.transition({},initial,false).notices,[]));
 test('new connection announces', () => assert.deepEqual(m.transition({},initial,true).notices,['Headphones']));
 test('repeated updates deduplicate', () => assert.deepEqual(m.transition(initial,m.snapshot([a]),true).notices,[]));
-test('disconnection stays quiet', () => assert.deepEqual(m.transition(initial,{},true).notices,[]));
+test('disconnect retains last device label', () => assert.deepEqual(m.transition(initial,{},true).disconnected,['Headphones']));
+test('connected flag change announces once', () => {
+ const off=m.snapshot([{...a,connected:false}]);
+ assert.deepEqual(m.transition(initial,off,true).disconnected,['Headphones']);
+ assert.deepEqual(m.transition(off,{},true).disconnected,[]);
+});
+test('startup removal stays quiet', () => assert.deepEqual(m.transition(initial,{},false).disconnected,[]));
+test('replacement distinguishes disconnect from connect', () => {
+ const change=m.transition(initial,m.snapshot([b]),true);
+ assert.deepEqual(change.disconnected,['Headphones']);
+ assert.deepEqual(change.notices,['Keyboard']);
+});
 test('reconnection announces again', () => assert.deepEqual(m.transition({},initial,true).notices,['Headphones']));
 test('simultaneous devices', () => assert.deepEqual(m.transition({},m.snapshot([a,b]),true).notices,['Headphones','Keyboard']));
 test('rename is not reconnection', () => assert.deepEqual(m.transition(initial,m.snapshot([{...a,deviceName:'Renamed'}]),true).notices,[]));

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.visualizer",
   "name": "Stark Visualizer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Stark Shell contributors; Stark; adapted from Vyntaris",
   "license": "GPL-3.0-only",
   "description": "Audio-reactive media bars in the Stark notch.",

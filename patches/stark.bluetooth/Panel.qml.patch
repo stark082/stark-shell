@@ -42,16 +42,49 @@
    moduleName: "omarchy.bluetooth"
    ipcTarget: "omarchy.bluetooth"
    // manageIpc: false so this panel can own the single IpcHandler the target
-@@ -23,6 +55,8 @@
+@@ -23,6 +55,10 @@
    property var pendingActions: ({})
  
    readonly property var adapter: Bluetooth.defaultAdapter
 +  readonly property var connectionEvents: ConnectionEvents.BluetoothEvents
++  readonly property var bluezPower: adapter ? connectionEvents.adapterPower[adapter.dbusPath] : undefined
++  readonly property bool adapterPowered: typeof bluezPower === "boolean" ? bluezPower : !!adapter && adapter.enabled
 +  Component.onCompleted: root.connectionEvents.reconcile()
  
    // True while this instance owes BlueZ a StopDiscovery: set when it starts
    // discovery (or opens onto a session already running) and cleared once
-@@ -407,6 +441,7 @@
+@@ -58,7 +94,7 @@
+ 
+   readonly property string icon: {
+     if (!adapter) return ""
+-    if (!adapter.enabled) return "󰂲"
++    if (!root.adapterPowered) return "󰂲"
+     if (connectedDevices.length > 0) return "󰂱"
+     return "󰂯"
+   }
+@@ -74,10 +110,10 @@
+     Commons.I18n.t("bluetooth.phrase7"),
+     Commons.I18n.t("bluetooth.phrase8")
+   ]
+-  readonly property bool rotatingPhrases: adapter && adapter.enabled
++  readonly property bool rotatingPhrases: adapter && root.adapterPowered
+   readonly property string heroStatusText: {
+     if (!adapter) return Commons.I18n.t("bluetooth.noAdapter")
+-    if (!adapter.enabled) return Commons.I18n.t("bluetooth.turnedOff")
++    if (!root.adapterPowered) return Commons.I18n.t("bluetooth.turnedOff")
+     return activePhrases[phraseIndex % activePhrases.length]
+   }
+ 
+@@ -102,7 +138,7 @@
+   // sits above the device sections so the adapter can be toggled by keyboard
+   // even when it is off and no device rows exist.
+   readonly property bool headerHasCursor: cursorActive && focusSection === "header"
+-  readonly property string toggleHint: root.adapter && root.adapter.enabled ? Commons.I18n.t("bluetooth.turnOff") : Commons.I18n.t("bluetooth.turnOn")
++  readonly property string toggleHint: root.adapter && root.adapterPowered ? Commons.I18n.t("bluetooth.turnOff") : Commons.I18n.t("bluetooth.turnOn")
+ 
+   readonly property color hoverFill: bar
+     ? Style.hoverFillFor(bar.foreground, Commons.Color.accent)
+@@ -407,6 +443,7 @@
    }
  
    onOpenedChanged: {
@@ -59,25 +92,52 @@
      if (opened) {
        // Adopt a discovery session that is already running — a popout handoff
        // from another monitor, or one leaked by an instance that could not
-@@ -419,6 +454,9 @@
-       actionFocused = false
+@@ -420,6 +457,9 @@
        cursorActive = false
      }
-+  }
+   }
 +    if (root.opened && root.embedded) root.syncEmbedded()
 +    else if (!root.opened && Integration.Bridge.host) Integration.Bridge.host.extraClosed(root)
-   }
++  }
  
    // Another per-monitor instance of this widget whose panel is open, if any.
-@@ -647,6 +685,7 @@
+   // All instances share the default adapter, and switching the popout to a
+@@ -510,7 +550,7 @@
+     interval: 1000
+     repeat: true
+     triggeredOnStart: true
+-    running: root.opened && root.adapter !== null && root.adapter.enabled && !root.adapter.discovering
++    running: root.opened && root.adapter !== null && root.adapterPowered && !root.adapter.discovering
+     onTriggered: {
+       root.owesDiscoveryStop = true
+       root.adapter.discovering = true
+@@ -625,7 +665,7 @@
+     }
+   }
+ 
+-  // Not adapter.enabled: that writes BlueZ's Powered, which nothing persists, so
++  // Not root.adapterPowered: that writes BlueZ's Powered, which nothing persists, so
+   // the adapter came back on at the next boot. omarchy-bluetooth-power moves the
+   // rfkill soft block instead, which systemd-rfkill restores across reboots.
+   // Powered still follows the block, so the switch and icon read it as before.
+@@ -635,7 +675,7 @@
+   // would re-read the old state and undo the first.
+   function toggleBluetooth() {
+     if (!adapter) return
+-    Quickshell.execDetached(["omarchy-bluetooth-power", adapter.enabled ? "off" : "on"])
++    Quickshell.execDetached(["omarchy-bluetooth-power", root.adapterPowered ? "off" : "on"])
+   }
+ 
+   ShellIpc {
+@@ -647,6 +687,7 @@
      function hide() { root.close() }
      function toggle() { root.toggle() }
      function toggleBluetooth() { root.toggleBluetooth() }
-+    function connectionStatus(): string { return JSON.stringify({armed:root.connectionEvents.armed,connected:Object.keys(root.connectionEvents.current).length}) }
++    function connectionStatus(): string { return JSON.stringify({armed:root.connectionEvents.armed,connected:Object.keys(root.connectionEvents.current).length, adapter:root.adapter?.dbusPath ?? "", powered:root.adapterPowered, cached:!!root.adapter && root.adapter.enabled, source:typeof root.bluezPower === "boolean" ? "BlueZ" : "Quickshell", icon:root.icon}) }
    }
  
    BarIconButton {
-@@ -665,8 +704,9 @@
+@@ -665,8 +706,9 @@
      anchorItem: button
      owner: root
      bar: root.bar
@@ -88,3 +148,30 @@
      contentWidth: panel.fittedContentWidth(Style.space(380))
      contentHeight: panel.fittedContentHeight(panel.loadedContentHeight)
  
+@@ -708,7 +750,7 @@
+             color: root.bar.foreground
+             font.family: root.bar.fontFamily
+             font.pixelSize: Style.font.display
+-            opacity: root.adapter && root.adapter.enabled ? 1.0 : 0.5
++            opacity: root.adapter && root.adapterPowered ? 1.0 : 0.5
+           }
+ 
+           // Compact on/off switch on the trailing edge of the hero, and the
+@@ -716,7 +758,7 @@
+           ToggleSwitch {
+             id: powerSwitch
+             visible: !!root.adapter
+-            checked: !!root.adapter && root.adapter.enabled
++            checked: !!root.adapter && root.adapterPowered
+             hasCursor: root.headerHasCursor
+             foreground: root.bar.foreground
+             anchors.right: parent.right
+@@ -872,7 +914,7 @@
+           textFormat: Text.PlainText
+           visible: root.connectedDevices.length === 0 && root.scrollRows.length === 0
+           text: !root.adapter ? Commons.I18n.t("bluetooth.noBluetoothAdapter")
+-              : !root.adapter.enabled ? Commons.I18n.t("bluetooth.turnOnToScan")
++              : !root.adapterPowered ? Commons.I18n.t("bluetooth.turnOnToScan")
+               : Commons.I18n.t("bluetooth.scanning")
+           color: Qt.darker(root.bar.foreground, 1.5)
+           font.family: root.bar.fontFamily

@@ -2,12 +2,17 @@
 
 ## Unreleased
 
+- Add private adoption reports and explicit in-place enrollment of reviewed prototype files.
+- Add opt-in Omarchy update events, pre-update checkpoints, independent plugin compatibility decisions and reversible generations.
+- Preserve local settings and extras with scoped merges, design-reviewed transitions and recoverable atomic directory exchange.
+- Track upstream changes in read-only CI and exercise failure recovery and the island in isolated regression tests.
+
 - Add Bluetooth connection notifications inside the notch, with 3.5-second auto-dismiss, startup deduplication, and queued delivery while a panel is open.
 
 ## Unreleased local installation integration
 
 - Add minimal, standard, complete and custom CLI modes; no-argument terminal wizard.
-- Offer missing prerequisites with separate sudo pacman consent; reject running Stark as root.
+- Offer missing prerequisites with separate omarchy pkg add consent; reject running Stark as root.
 - Detect/reuse or install Shantell Sans, refresh/verify it and transactionally apply the island font.
 - Verify enabled components before/after restart; explain hidden visualizer and deferred reloads.
 - Add explicit safe reactivation and preserve personally edited font settings.

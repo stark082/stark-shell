@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.bluetooth",
   "name": "Stark Bluetooth",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "author": "Stark Shell contributors; Omarchy",
   "description": "Bluetooth device list with connect/disconnect",
   "kinds": [

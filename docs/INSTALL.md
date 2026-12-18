@@ -11,7 +11,7 @@ is not used as the detector.
 Have `python3` (3.10 or later), `bash`, `jq`, `patch`, `omarchy`, `omarchy-shell`,
 `quickshell`, and `hyprctl` available. Run inside your logged-in Omarchy session.
 The installer reports missing commands and unsupported versions. With your
-permission it installs missing prerequisites using `sudo pacman -S --needed`.
+permission it installs missing prerequisites using `omarchy pkg add`.
 The rest of installation runs as your normal user. It never edits `/usr/share/omarchy`.
 
 CAVA is optional. Without it, the visualizer uses a PipeWire peak-driven wave,
@@ -33,7 +33,7 @@ entry point can offer its package installation before starting the Python manage
 
 The wizard and `--install-deps` show missing packages and ask permission before
 running sudo. For explicit unattended approval use `--install-deps --yes`.
-Only static mapped package names are passed to pacman: python, jq, patch,
+Omarchy receives only the listed prerequisite packages, including python, jq, patch,
 quickshell, hyprland, and fontconfig as needed. Omarchy itself must already exist.
 Version/source checks still run after packages are installed; installing a package
 does not guarantee its current repository version is compatible with Stark.

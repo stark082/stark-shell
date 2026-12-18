@@ -12,6 +12,9 @@ BarWidget {
   moduleName: "stark.visualizer"
   readonly property var lockService: bar?.shell?.firstPartyServiceFor("omarchy.lock") ?? null
   Binding { target: Visualizer; property: "locked"; value: root.lockService?.locked ?? false }
+  readonly property bool analysisVisible: !!bar && enabled && visible && !(bar.shell?.bar?.barHidden ?? false)
+  Component.onCompleted: Visualizer.registerView(root)
+  Component.onDestruction: Visualizer.unregisterView(root)
   visible: Visualizer.wanted
   implicitWidth: visible ? 30 : 0
   implicitHeight: barSize
@@ -56,6 +59,6 @@ BarWidget {
     target: "stark.visualizer"
     function focus(): string { return root.focusPlayer() }
     function target(): string { return JSON.stringify({lastFocusResult:root.lastFocusResult,selectedWindow:Visualizer.activePlayer ? (FocusModel.choose(Visualizer.activePlayer,ToplevelManager.toplevels.values)?.appId ?? "") : "",player:Visualizer.activePlayer?.identity ?? "",desktopEntry:Visualizer.activePlayer?.desktopEntry ?? "",canRaise:Visualizer.activePlayer?.canRaise ?? false,matchingWindows:root.playerWindows().length}) }
-    function status(): string { return JSON.stringify({playing:Visualizer.wanted,usingCava:Visualizer.usingCava,fallback:Visualizer.cavaMissing,bars:Visualizer.bars.length,locked:Visualizer.locked}) }
+    function status(): string { return JSON.stringify({playing:Visualizer.wanted,analyzing:Visualizer.analyzing,usingCava:Visualizer.usingCava,fallback:Visualizer.cavaMissing,bars:Visualizer.bars.length,locked:Visualizer.locked}) }
   }
 }

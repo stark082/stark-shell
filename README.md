@@ -35,7 +35,7 @@ Initial compatibility target: **Omarchy 4.5.x, Omarchy's Quickshell 0.3.2, Hyprl
 0.56.x**, Python 3.10+, Bash, jq, patch and a running Omarchy shell. Integrated
 clones additionally require exact matching source hashes from package **4.5.0-3**.
 CAVA is optional. Only explicitly approved missing prerequisite installation uses
-`sudo pacman`; Stark itself always runs as your normal desktop user.
+`omarchy pkg add`; Stark itself always runs as your normal desktop user.
 
 See [installation](docs/INSTALL.md) for the version gate and component dependencies.
 
@@ -50,7 +50,7 @@ Open a terminal in this repository and run:
 With no arguments in a terminal, this opens a wizard. It offers Minimal,
 Standard, Complete and Custom modes, Shantell Sans, and optional animations.
 It shows the planned changes and asks before applying them. If packages are
-missing, it explains the exact `sudo pacman` command and asks separately.
+missing, it explains the exact `omarchy pkg add` command and asks separately.
 Never run `sudo ./install.sh`.
 
 For the island, launcher, calendar, visualizer **and applied Shantell Sans**:
@@ -155,3 +155,7 @@ experimental. See [audit](docs/AUDIT.md), [testing](docs/TESTING.md),
 [development](docs/DEVELOPMENT.md), and [release checklist](docs/RELEASE.md).
 Selective component removal and additional theme presets are planned. Use native
 disable for temporary changes, or full conservative uninstall and reinstall.
+
+## Updating an existing Stark desktop
+
+Run `./update.sh --adoption-report` for a private, read-only comparison. The optional hook marks OS updates for review. The integrated command checkpoints the enrolled plugins and runs the official Omarchy updater. Enrollment is explicit. See [updating and adoption](docs/UPDATING.md) and [maintainer architecture](docs/MAINTENANCE.md).

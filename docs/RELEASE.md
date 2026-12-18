@@ -1,7 +1,7 @@
 # Candidate release checklist
 
 Use semantic versioning: breaking CLI/state changes require a documented migration;
-fixes use patch versions. Keep VERSION, lock release and plugin versions consistent.
+fixes use patch versions. Keep VERSION and the lock release consistent. Each plugin manifest version must match its own compatibility entry.
 Existing schema-1 receipts remain compatible with this candidate. Downgrades are
 not certified; retain the prior source and transaction backups.
 

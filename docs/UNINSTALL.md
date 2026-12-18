@@ -47,3 +47,5 @@ The recorded island font setting is restored when unchanged. Fonts already prese
 before installation are reused and retained. Only hash-matching font files copied
 by Stark are removed. Approved pacman dependencies are retained; they may be used
 by other software and are outside the desktop transaction.
+
+For an adopted installation, the receipt records which files predated Stark management. Uninstall restores those originals and preserves local-only paths. Preview removal or use [per-plugin rollback](UPDATING.md) to keep the rest of Stark installed.

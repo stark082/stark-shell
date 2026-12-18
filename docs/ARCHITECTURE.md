@@ -108,7 +108,7 @@ install.sh remains the single local entry point. It refuses root, can offer the
 Python prerequisite when absent, and opens the wizard only for no-argument terminal
 use. The Python manager handles named profiles, exact component dependencies and
 consented package installation. Only static mapped prerequisite names are passed
-to sudo pacman, with inherited terminal I/O. Packages are outside the desktop
+to omarchy pkg add, with inherited terminal I/O. Packages are outside the desktop
 transaction; no system package is removed on uninstall.
 
 Fonts are exact-family checked through fontconfig. Existing Shantell Sans is
@@ -117,3 +117,5 @@ installed and the cache refreshed. bar.stark.fontFamily is merged into shell.jso
 and included in its reversible semantic diff. A font-setting change restarts the
 native shell unless reload is explicitly deferred. Native plugin enable remains
 the activation mechanism; enabled state is checked before and after restart.
+
+See [update architecture](MAINTENANCE.md) for the host contract catalog, input tracking, three-way merge and transaction lifecycle.

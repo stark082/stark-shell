@@ -16,6 +16,9 @@ import sys
 import tempfile
 import time
 
+if __name__ == '__main__':
+    sys.modules['stark_manager'] = sys.modules[__name__]
+
 REPO = Path(__file__).resolve().parents[1]
 SECTIONS = ('left', 'centerBegin', 'center', 'centerEnd', 'right', 'tray')
 MISSING = {'__stark_missing__': True}
@@ -60,6 +63,8 @@ def atomic(path, data, mode=0o600):
             os.fsync(stream.fileno())
         os.chmod(temporary, mode)
         os.replace(temporary, path)
+        from stark_publish import syncdir
+        syncdir(path.parent)
     finally:
         Path(temporary).unlink(missing_ok=True)
 
@@ -193,9 +198,16 @@ class Transaction:
     def finish(self):
         self.journal['status'] = 'complete'
         self.flush()
+        from stark_publish import cleanup
+        cleanup(self)
 
     def rollback(self):
-        conflicts = []
+        from stark_publish import cleanup, undo_trees
+        conflicts = undo_trees(self)
+        if conflicts:
+            self.journal.update(status="rollback-conflict", conflicts=conflicts)
+            self.flush()
+            return conflicts
         for name, record in reversed(list(self.journal['files'].items())):
             path = Path(name)
             current = read(path)
@@ -209,7 +221,15 @@ class Transaction:
         self.journal['status'] = 'rollback-conflict' if conflicts else 'rolled-back'
         self.journal['conflicts'] = conflicts
         self.flush()
+        if not conflicts:
+            cleanup(self)
         return conflicts
+
+
+def check_package_state():
+    result = run(['pacman', '-Qu'], check=False)
+    if result.stdout.strip() or result.stderr.strip() or result.returncode not in (0, 1):
+        raise Error('Package state is pending or uncertain. Complete omarchy update before adding prerequisites.')
 
 
 class Manager:
@@ -245,9 +265,9 @@ class Manager:
         if not re.fullmatch(r'4\.5\.\d+(?:-\d+)?', version):
             raise Error(f'Unsupported Omarchy {version!r}; no dependency packages installed. Supported: 4.5.x.')
         packages = sorted({PACKAGES[name] for name in missing})
-        command = ['sudo', 'pacman', '-S', '--needed', *packages]
+        command = ['omarchy', 'pkg', 'add', *packages]
         print('Required package operation:', ' '.join(command))
-        print('Only this package command uses sudo. Package changes cannot be rolled back by Stark uninstall.')
+        print('Omarchy owns the package transaction. Finish any pending full system upgrade first.')
         if args.dry_run:
             print('Dry run: packages will not be installed. Full build validation needs these dependencies.')
             return False
@@ -259,13 +279,9 @@ class Manager:
         if not getattr(args, 'yes', False):
             if not sys.stdin.isatty():
                 raise Error('Package installation needs permission: use --install-deps --yes for automation.')
-            if input('Install exactly these packages using sudo pacman? [y/N] ').strip().lower() != 'y':
+            if input('Install exactly these packages using Omarchy? [y/N] ').strip().lower() != 'y':
                 raise Error('Package installation declined; no desktop configuration changed.')
-        if not shutil.which('sudo'):
-            raise Error('sudo is unavailable. Install the listed prerequisites using your administrator account.')
-        # Inherit terminal I/O so sudo and pacman can explain failures and ask for a password.
-        if getattr(args, 'yes', False):
-            command.insert(4, '--noconfirm')
+        check_package_state()
         result = subprocess.run(command, check=False)
         if result.returncode:
             raise Error(f'Package installation failed (exit {result.returncode}). '
@@ -383,52 +399,28 @@ class Manager:
             raise Error('Unsupported installation-state schema; retain the old installer for recovery.')
         return state
 
-    def verify_owned(self, state):
+    def verify_owned(self, state, allow_extra=False):
         for name, record in state.get('components', {}).items():
             path = self.plugins / record['id']
-            if tree_hashes(path) != record['files']:
+            actual = tree_hashes(path)
+            if allow_extra:
+                actual = {k: actual.get(k) for k in record['files']}
+            if actual != record['files']:
                 raise Error(f'User-modified or missing plugin: {path}. Preserve your edits and resolve this conflict before updating/removing.')
         for filename, record in state.get('resources', {}).items():
             data = read(Path(filename))
             if data is None or digest(data) != record['sha256']:
                 raise Error(f'User-modified or missing Stark-owned file: {filename}. Retaining your changes.')
 
-    def replace_plugin(self, txn, target, source):
-        """Publish a complete staged tree; never expose a mixture of old/new QML files."""
-        guard_destination(target)
-        before = tree_hashes(target)
-        after = tree_hashes(source)
-        paths = sorted(before.keys() | after.keys())
-        for relative in paths:
-            txn.capture(target / relative)
-            txn.journal['files'][str(target / relative)]['intended'] = after.get(relative)
-        txn.flush()
-        target.parent.mkdir(parents=True, exist_ok=True)
-        temporary = Path(tempfile.mkdtemp(prefix='.stark-stage-', dir=target.parent))
-        old = temporary.with_name(temporary.name + '-old')
-        published = False
-        try:
-            shutil.copytree(source, temporary, dirs_exist_ok=True)
-            # Recheck immediately before publishing, so editor changes are not discarded.
-            if tree_hashes(target) != before:
-                raise Error(f'Concurrent plugin edit: {target}')
-            if target.exists():
-                target.rename(old)
-            try:
-                temporary.rename(target)
-                published = True
-            except BaseException:
-                if old.exists():
-                    old.rename(target)
-                raise
-        finally:
-            if published:
-                for relative in paths:
-                    txn.observe(target / relative)
-            if temporary.exists():
-                shutil.rmtree(temporary)
-            if old.exists():
-                shutil.rmtree(old)
+    def replace_plugin(self, txn, target, source, expected_files):
+        from stark_publish import publish, safe_tree
+        before = safe_tree(target)
+        if (before is not None and {p: v['sha256'] for p, v in before.items()} != expected_files) or (
+                before is None and expected_files):
+            raise Error(f'Concurrent changes before publishing {target}')
+        if before is not None and not expected_files:
+            raise Error(f'Unmanaged plugin appeared during installation: {target}')
+        publish(txn, target, source, before)
 
     def native(self, txn, command):
         """The native command owns shell.json serialization. Back up and audit its changes."""
@@ -464,7 +456,7 @@ class Manager:
             run(['omarchy', 'restart', 'shell'], timeout=60)
 
     def preflight_existing(self, state, names):
-        self.verify_owned(state)
+        self.verify_owned(state, allow_extra=True)
         for name in names:
             id_ = self.lock['components'][name]['id']
             target = self.plugins / id_
@@ -530,6 +522,19 @@ class Manager:
         names = self.selected_names(args, previous)
         if updating and not previous:
             raise Error('Nothing managed by Stark Shell is installed. Run install.sh first.')
+        if (self.repo/'packaging/compatibility.json').is_file():
+            from stark_compat import check_inputs, component_files, content_id, transition
+            cache = {}
+            catalog = load_json(self.repo/'packaging/compatibility.json')
+            for name in names:
+                reviewed = check_inputs(self, name, catalog, cache)
+                old = previous.get('components', {}).get(name, {})
+                if old:
+                    current_base = old.get('base', old['files'])
+                    incoming = component_files(self.lock['components'][name])
+                    transition(reviewed, content_id(current_base), content_id(incoming))
+                    if incoming != current_base:
+                        raise Error('Run update.sh --reconcile first. Use explicit adoption for existing local plugins.')
         self.preflight_existing(previous, names)
         self.ensure_no_pending()
         initial_config = load_json(self.shell, {})
@@ -622,11 +627,23 @@ class Manager:
                     target = self.plugins / id_
                     new_files = tree_hashes(stage)
                     old_files = previous.get('components', {}).get(name, {}).get('files', {})
+                    if 'original' in previous.get('components', {}).get(name, {}):
+                        continue
                     if old_files != new_files:
-                        self.replace_plugin(txn, target, stage)
+                        self.replace_plugin(txn, target, stage, old_files)
                         changed = True
-                    state['components'][name] = {'id': id_, 'files': new_files,
-                                                 'version': load_json(stage / 'manifest.json')['version']}
+                    if name not in state['components'] or new_files != old_files:
+                        from stark_maintenance import store_blob
+                        for relative in new_files:
+                            store_blob(self, read(stage / relative))
+                        state['components'][name] = {'id': id_, 'files': new_files, 'base': new_files,
+                                                     'version': load_json(stage / 'manifest.json')['version']}
+                        catalog = load_json(self.repo/'packaging/compatibility.json', {})
+                        if name in catalog.get('components', {}):
+                            from stark_compat import content_id
+                            entry = catalog['components'][name]
+                            state['components'][name]['host_inputs'] = content_id({**catalog.get('shared', {}), **entry['inputs']})
+                            state['components'][name]['contract'] = entry['contract']
                 for target, source in resources.items():
                     data = source.read_bytes()
                     if read(Path(target)) != data:
@@ -764,10 +781,14 @@ class Manager:
         if not state:
             print('No Stark-managed installation exists; nothing removed.')
             return
-        self.verify_owned(state)
+        self.verify_owned(state, allow_extra=True)
         self.ensure_no_pending()
         current = load_json(self.shell, {})
-        restored, conflicts = reverse_changes(current, state['shell_changes'])
+        from stark_settings import migrate
+        baseline = current
+        for record in state['components'].values():
+            baseline, _ = migrate(baseline, record['id'], record.get('setting_history', []), reverse=True)
+        restored, conflicts = reverse_changes(baseline, state['shell_changes'])
         if args.keep_config:
             for record in state['components'].values():
                 if record['id'] in json.dumps(current):
@@ -794,9 +815,9 @@ class Manager:
                 txn.write(self.shell, None if not restored and not state.get('shell_existed', True) else json_bytes(restored), state.get('shell_mode', 0o600))
             if hypr_data is not None:
                 txn.write(Path(block['path']), hypr_data)
+            from stark_maintenance import restore_plugin
             for record in state['components'].values():
-                for relative in record['files']:
-                    txn.write(self.plugins / record['id'] / relative, None)
+                restore_plugin(self, txn, record)
             for filename in state.get('resources', {}):
                 txn.write(Path(filename), None)
             if not args.no_reload:
@@ -805,7 +826,7 @@ class Manager:
                     run(['fc-cache', '-f'])
             txn.write(self.state_path, None)
             txn.finish()
-            self.prune_directories(list(state['components']))
+            self.prune_directories([n for n,c in state['components'].items() if 'original' not in c])
             print('Removed Stark-owned installation. Immutable backups retained in', self.state_dir / 'transactions')
         except BaseException:
             txn.rollback()
@@ -813,10 +834,10 @@ class Manager:
 
 
 def parser():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=__doc__, epilog='Update lifecycle help: ./update.sh --reconcile --help')
     p.add_argument('action', choices=['install', 'update', 'uninstall', 'doctor', 'build'])
     p.add_argument('--mode', choices=['minimal', 'standard', 'complete', 'custom'], help='Installation profile; default minimal on first install')
-    p.add_argument('--install-deps', action='store_true', help='Offer missing Arch prerequisites via sudo pacman only')
+    p.add_argument('--install-deps', action='store_true', help='Offer missing prerequisites through Omarchy on a fully updated system')
     p.add_argument('--yes', action='store_true', help='Approve displayed wizard/package operations for automation; packages also require --install-deps')
     p.add_argument('--reactivate', action='store_true', help='Explicitly enable previously managed components again')
     p.add_argument('--interactive', action='store_true', help='Optional terminal installation wizard')
@@ -832,7 +853,24 @@ def parser():
 
 
 def main():
+    if sys.argv[1:2] == ['update']:
+        from stark_lifecycle import cli
+        options = sys.argv[2:]
+        lifecycle = {'--adoption-report', '--status', '--enroll-hook', '--remove-hook', '--with-omarchy',
+                     '--confirm-system', '--reconcile', '--adopt', '--rollback'}
+        if any(arg.split('=')[0] in lifecycle for arg in options):
+            return cli(Manager(), options)
+        if not any(arg.split('=')[0] in {'--mode','--reactivate','--install-deps','--yes','--interactive',
+                                         '--animations','--fonts','--recover','--help','-h'} for arg in options):
+            m = Manager()
+            requested = parser().parse_args()
+            if not requested.components or set(requested.components.split(',')) <= m.state().get('components', {}).keys():
+                return cli(m, options)
     args = parser().parse_args()
+    if args.action == 'update' and not args.recover and not args.dry_run:
+        from stark_lifecycle import pending
+        if pending(Manager()):
+            raise Error('System update unconfirmed. Verify it, then use update.sh --confirm-system.')
     if args.action not in ('install', 'update') and (args.interactive or args.fonts or args.animations or args.mode or args.install_deps or args.yes or args.reactivate):
         parser().error('installation modes, dependencies, reactivation, wizard, fonts and animations apply only to install/update')
     if args.components is not None and args.action not in ('install', 'update', 'build'):
@@ -877,12 +915,14 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as error:
             raise Error('Another Stark Shell operation is running.') from error
-        if args.recover:
-            manager.recover(args)
-        elif args.action == 'uninstall':
-            manager.uninstall(args)
-        else:
-            manager.install(args, updating=args.action == 'update')
+        from stark_lifecycle import system_guard
+        with system_guard():
+            if args.recover:
+                manager.recover(args)
+            elif args.action == 'uninstall':
+                manager.uninstall(args)
+            else:
+                manager.install(args, updating=args.action == 'update')
 
 
 if __name__ == '__main__':
