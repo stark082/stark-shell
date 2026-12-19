@@ -22,6 +22,13 @@ disable a plugin. Clones use `omarchy.clonedFrom`, so native routing and source
 restoration are preserved. Disabling an installed component is respected by
 repeat installation and update unless you explicitly pass `--reactivate`.
 
+## Local Qylock setup
+
+The [Qylock workstation guide](QYLOCK.md) covers the 12 animated desktop
+themes, shell fonts, session lock and greetd login screen. These are local
+customizations outside the Stark Shell installer. The guide includes checks
+and separate rollback steps for each part.
+
 ## Island styling
 
 The optional island reads `bar.stark` from your existing `shell.json`:
