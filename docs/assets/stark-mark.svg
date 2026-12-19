@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Stark Shell mark">
+  <rect width="96" height="96" rx="22" fill="#11100f"/>
+  <rect x="1.25" y="1.25" width="93.5" height="93.5" rx="20.75" fill="none" stroke="#3a2b22" stroke-width="2.5"/>
+  <path d="M17 28 H29 C34 28 34 39 39 39 H57 C62 39 62 28 67 28 H79" fill="none" stroke="#e7b985" stroke-width="3.2" stroke-linecap="round"/>
+  <g fill="#dd7a66">
+    <rect x="33" y="60" width="4.4" height="14" rx="2.2"/>
+    <rect x="40" y="52" width="4.4" height="22" rx="2.2"/>
+    <rect x="47" y="45" width="4.4" height="29" rx="2.2"/>
+    <rect x="54" y="55" width="4.4" height="19" rx="2.2"/>
+    <rect x="61" y="63" width="4.4" height="11" rx="2.2"/>
+  </g>
+</svg>

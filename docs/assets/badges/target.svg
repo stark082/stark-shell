@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="169" height="26" viewBox="0 0 169 26" role="img" aria-label="TARGET: Omarchy 4.6.x">
+  <rect width="169" height="26" rx="3" fill="#171615"/>
+  <path d="M60 0h106a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3h-106z" fill="#40515b"/>
+  <g fill="#ffffff" font-family="'JetBrains Mono','DejaVu Sans Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="0.5">
+    <text x="30.0" y="17" text-anchor="middle" fill="#e7d6c8">TARGET</text>
+    <text x="114.5" y="17" text-anchor="middle">Omarchy 4.6.x</text>
+  </g>
+</svg>
