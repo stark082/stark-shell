@@ -25,13 +25,13 @@ Quickshell plugins for the shell Omarchy already runs — no second desktop, no 
   <img src="docs/screenshots/overview/launcher.webp" alt="Stark Shell running on Omarchy 4.6.1: the expanding island is open to the keyboard Apps launcher in the Cloud theme" width="100%">
 </a>
 
-<p align="center"><sub><strong>Live desktop capture</strong> — Omarchy 4.6.1-1 · Quickshell 0.3.2 · Hyprland 0.57.2 · Cloud theme · Apps launcher open with demo data.</sub></p>
+<p align="center"><sub><strong>Live desktop capture</strong> — Omarchy 4.6.1-1 · Quickshell 0.3.2 · Hyprland 0.57.2 · Cloud theme · Apps launcher open.</sub></p>
 
 > [!IMPORTANT]
 > **0.1.0 is a release candidate, pending clean-account graphical acceptance.** Minimal mode adds only the media visualizer to Omarchy's native bar. The island and its integrated panels are explicit opt-ins and remain experimental until runtime acceptance is complete. Static validation and lifecycle evidence are in [docs/VALIDATION.md](docs/VALIDATION.md).
 
 > [!NOTE]
-> **About these captures.** Every image on this page is a real capture of the running Stark installation on Omarchy 4.6.1-1. Notifications, clipboard entries, visualizer audio and weather use demo data. Network, IP, gateway, Bluetooth and audio-device identifiers are cropped out or irreversibly redacted, and sensitive captures never enter Git. Native Omarchy surfaces — such as the clipboard and theme picker — are labeled as native host integrations. The Wi-Fi QR panel is deliberately not shown: it always reads the live connected network and can expose real credentials. Capture method and provenance: [docs/SHOWCASE.md](docs/SHOWCASE.md).
+> **About these captures.** Every screenshot and animation on this page is a real capture of the running Stark installation on Omarchy 4.6.1-1. Notifications, clipboard entries, visualizer audio and weather use demo data. Network identifiers (SSID, IP address, gateway, known networks), Bluetooth device names and audio-device names are irreversibly redacted, and raw captures never enter Git. Native Omarchy surfaces — such as the clipboard manager and theme picker — are labeled as native host integrations. The Wi-Fi QR panel is deliberately not shown: it always reads the live connected network and can expose real credentials. Capture method and provenance: [docs/SHOWCASE.md](docs/SHOWCASE.md).
 
 ## Contents
 
@@ -50,6 +50,23 @@ The removed prototype control center and dock redesign are **not shipped**. Omar
 
 ## Visual tour
 
+### Desktop and native clipboard
+
+The collapsed island sits in Omarchy's top bar beside workspaces, media and status indicators and the tray. The clipboard manager is Omarchy's own native overlay, shown here with a temporary demo history to confirm it stays available alongside Stark.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/screenshots/overview/desktop.webp"><img src="docs/screenshots/overview/desktop.webp" alt="Stark Shell desktop at rest: collapsed central island, workspaces on the left, status icons and clock on the right over a Cloud-theme wallpaper" width="100%"></a><br>
+<sub><strong>Desktop at rest.</strong> The island stays collapsed in the notch; workspaces, tray and status widgets keep their native placement.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="docs/screenshots/overview/clipboard.webp"><img src="docs/screenshots/overview/clipboard.webp" alt="Omarchy's native clipboard manager open over the desktop, listing only demo clipboard entries" width="100%"></a><br>
+<sub><strong>Native clipboard manager.</strong> Omarchy's own <code>SUPER + CTRL + V</code> overlay is not replaced by Stark. Demo entries only.</sub>
+</td>
+</tr>
+</table>
+
 ### Island and launcher
 
 With the island selected, the top bar becomes a full-width bar with a sloped central notch. Calling the Apps menu expands that notch into a keyboard-driven launcher; `Escape` or dismissing it collapses the bar again. Panels share the same host surface, while non-top bars fall back to normal popups.
@@ -58,7 +75,7 @@ With the island selected, the top bar becomes a full-width bar with a sloped cen
 <tr>
 <td width="50%" valign="top">
 <a href="docs/animations/launcher.gif"><img src="docs/animations/launcher.gif" alt="Animation of the Stark island opening into the Apps launcher and collapsing again" width="100%"></a><br>
-<sub><strong>Launcher open and close.</strong> The island expands from the notch; the Apps list is keyboard-selectable. Demo app list shown.</sub>
+<sub><strong>Launcher open and close.</strong> The island expands from the notch; the Apps list is keyboard-selectable. Installed apps shown.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="docs/animations/notifications.gif"><img src="docs/animations/notifications.gif" alt="Animation of demo notifications arriving in the Stark island and expanding into a stacked deck" width="100%"></a><br>
@@ -82,17 +99,17 @@ With the island selected, the top bar becomes a full-width bar with a sloped cen
 
 ### Visualizer
 
-The visualizer is the one component installed by Minimal mode. It reads a 32-value audio stream into five coral bars beside the clock, uses CAVA when available, and falls back to PipeWire output peaks when CAVA is absent. It appears only while an MPRIS player reports playback and the screen is unlocked; silent output can produce only minimal bars.
+The visualizer is the one component installed by Minimal mode. It reads a 32-value audio stream into five theme-colored bars beside the clock, uses CAVA when available, and falls back to PipeWire output peaks when CAVA is absent. It appears only while an MPRIS player reports playback and the screen is unlocked; silent output can produce only minimal bars.
 
 <p align="center">
-<a href="docs/animations/visualizer.gif"><img src="docs/animations/visualizer.gif" alt="Animated close-up of the Stark bar: the clock, weather icon and five coral visualizer bars moving with audio" width="720"></a><br>
+<a href="docs/animations/visualizer.gif"><img src="docs/animations/visualizer.gif" alt="Animated close-up of the Stark bar: the clock, weather icon and five theme-colored visualizer bars moving with audio" width="720"></a><br>
 <sub><strong>Live visualizer capture.</strong> A locally generated demo track played through a temporary, silent null sink. No real audio output or private media is shown.</sub>
 </p>
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="docs/screenshots/widgets/visualizer-notch.webp"><img src="docs/screenshots/widgets/visualizer-notch.webp" alt="Still close-up of the collapsed Stark bar with clock, weather icon and five coral visualizer bars" width="100%"></a><br>
+<a href="docs/screenshots/widgets/visualizer-notch.webp"><img src="docs/screenshots/widgets/visualizer-notch.webp" alt="Still close-up of the collapsed Stark bar with clock, weather icon and five theme-colored visualizer bars" width="100%"></a><br>
 <sub><strong>The collapsed bar.</strong> Visualizer, clock and weather share the notch while workspaces and status icons stay at the edges.</sub>
 </td>
 <td width="50%" valign="top">
@@ -110,7 +127,7 @@ The visualizer is the one component installed by Minimal mode. It reads a 32-val
 
 ### Panels
 
-Selecting the island makes eleven integrated panels available. Each keeps its native controller, keyboard controls and lifecycle, but is reparented into the shared notch surface while the top bar is hosting it. Ten are shown below. The eleventh, Wi-Fi QR, is omitted from screenshots because it always encodes the live connected network.
+With the island selected, Stark can host eleven integrated panels. Each keeps its native controller, keyboard controls and lifecycle, but is reparented into the shared notch surface while the top bar is hosting it. Ten are shown below. The eleventh, Wi-Fi QR, is omitted from screenshots because it always encodes the live connected network.
 
 <table>
 <tr>
@@ -173,7 +190,7 @@ Stark hard-codes no palette. Colors, icon tints, typography and wallpaper follow
 <tr>
 <td width="50%" valign="top">
 <a href="docs/screenshots/themes/cloud.webp"><img src="docs/screenshots/themes/cloud.webp" alt="Stark calendar open in the Cloud theme: warm orange and cream palette over a sunset cloud wallpaper" width="100%"></a><br>
-<sub><strong>Cloud</strong> — the default theme on this installation: warm cream accents over dark cloud tops.</sub>
+<sub><strong>Cloud</strong> — the theme used for the main captures: warm cream accents over dark cloud tops.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="docs/screenshots/themes/tokyo-night.webp"><img src="docs/screenshots/themes/tokyo-night.webp" alt="Stark calendar open in the Tokyo Night theme: blue-violet accents over a pink mountain and deer wallpaper" width="100%"></a><br>
@@ -386,9 +403,9 @@ Each component is a normal Omarchy plugin with a `stark.*` ID. Dependencies are 
 | `system-monitor` | `stark.system-monitor` | Optional Harshith 1.5.3 system dashboard, embedded read-only |
 | `notifications` | `stark.notifications` | **Opt-in** notification service ownership and grouped notification cards in the notch |
 
-**Native host integrations stay native.** Stark keeps Omarchy's clipboard manager (`SUPER + CTRL + V`), reminders, system tray, idle/lock, media keys, theme menu, background switcher and default shortcuts. The clipboard overlay in the [visual tour](#overview) and the theme picker above are Omarchy's own interfaces shown to demonstrate that they keep working; they are not Stark replacements.
+**Native host integrations stay native.** Stark keeps Omarchy's clipboard manager (`SUPER + CTRL + V`), reminders, system tray, idle/lock, media keys, theme menu, background switcher and default shortcuts. The clipboard overlay in the [desktop and native clipboard captures](#desktop-and-native-clipboard) and the theme picker above are Omarchy's own interfaces shown to demonstrate that they keep working; they are not Stark replacements.
 
-**Not shipped:** `stark.dock` and the prototype unified control center are not part of the release. The live installation enables the notifications service as a prototype demonstration; packaged users opt in explicitly.
+**Not shipped:** `stark.dock` and the prototype unified control center are not part of the release. The showcase installation enables the opt-in `stark.notifications` service for the captures above; installs leave it off unless explicitly selected.
 
 ## Updating
 
@@ -450,14 +467,21 @@ python3 tools/stark_manager.py build --components island,launcher,calendar,visua
 
 Full review requirements and patch refresh workflow: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md). Test coverage and the graphical acceptance matrix are in [docs/TESTING.md](docs/TESTING.md) and [docs/VALIDATION.md](docs/VALIDATION.md).
 
-**Regenerate the showcase.** `scripts/capture-showcase.sh` is an optional maintainer tool — it is never required at runtime. It checks dependencies and features, supports dry-run previews, delays, theme selection, privacy-safe demo data, irreversible redaction, optimization, state restoration and cleanup.
+**Regenerate the showcase.** `scripts/capture-showcase.sh` is an optional maintainer helper — never required at runtime. It verifies dependencies and enabled plugins, focuses the empty `showcase` workspace, captures the real session with demo weather, clipboard entries, notifications and locally generated audio, applies irreversible redaction for the reference layout, writes optimized candidates to `.build/showcase-captures/processed/` (gitignored), then restores theme, background, workspace, audio, weather, clipboard and notification state and deletes raw captures unless `--keep-raw` is given. `--no-demo` skips the demo-only surfaces with warnings.
 
 ```bash
+# Preview dependencies, planned surfaces and skipped items
 scripts/capture-showcase.sh --dry-run
+
+# Capture candidates; default output: .build/showcase-captures/processed/
 scripts/capture-showcase.sh --themes "Cloud,Tokyo Night,Catppuccin" --animations
+
+# Review candidates, then publish through the completed-demo gate
+scripts/capture-showcase.sh --publish-only --dry-run
+scripts/capture-showcase.sh --publish-only
 ```
 
-See [docs/SHOWCASE.md](docs/SHOWCASE.md) for capture methodology, privacy rules and provenance.
+`--publish-only` copies only completed demo-mode candidates (recorded in `.capture-state`); failed or `--no-demo` runs are refused. Automatic redaction is limited to the validated 4.6.1 layout and default typography/spacing — sensitive panels are skipped with a warning when the layout differs, so review every candidate. See [docs/SHOWCASE.md](docs/SHOWCASE.md) for methodology, privacy rules and the asset inventory.
 
 ## Credits
 

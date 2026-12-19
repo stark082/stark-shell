@@ -356,7 +356,7 @@ Stark Shell showcase capture — dry run
 Planned surfaces:
   overview/desktop, overview/launcher${clip_plan}
   panels: calendar${weather_plan}$(plugin_enabled stark.audio && echo ', audio')$(plugin_enabled stark.network && echo ', network')$(plugin_enabled stark.bluetooth && echo ', bluetooth')$(plugin_enabled stark.monitor && echo ', display')$(plugin_enabled stark.power && echo ', power')$(plugin_enabled stark.elsewhen && echo ', world-clock')$(plugin_enabled stark.agents && echo ', agents')$(plugin_enabled stark.system-monitor && echo ', system-monitor')
-  (audio, network and bluetooth panel candidates use conservative block redaction on the validated 4.6.1 layout)
+  (audio, network and bluetooth are auto-redacted only when the reference layout and default typography/spacing are detected; otherwise skipped for manual capture)
   wifiqr: never captured (live SSID/QR would be exposed)
   settings/theme-switcher: $switcher_plan
   visualizer: $viz_plan
@@ -396,6 +396,7 @@ chmod +x "$GUARD_DIR/omarchy-restart-opencode"
 STATE_READY=0
 CLEANUP_DONE=0
 SHELL_STATE_DIRTY=0
+SHELL_STOPPED_FOR_RESTORE=0
 THEME_CHANGED=0
 BG_CHANGED=0
 CLIPBOARD_TOUCHED=0
@@ -470,6 +471,26 @@ wait_shell() {
     sleep 0.25
   done
   return 1
+}
+
+stop_shell() {
+  local i config_dir
+  config_dir="$(quickshell list -a -j 2>/dev/null \
+    | jq -r '.[]? | select((.config_path // "") | endswith("/shell/shell.qml")) | .config_path' 2>/dev/null \
+    | head -1 || true)"
+  [[ -n $config_dir ]] || config_dir="/usr/share/omarchy/shell/shell.qml"
+  config_dir="${config_dir%/shell.qml}"
+  timeout 20 quickshell kill -p "$config_dir" --any-display >/dev/null 2>&1 || true
+  for ((i = 0; i < 100; i++)); do
+    omarchy-shell shell ping >/dev/null 2>&1 || break
+    sleep 0.1
+  done
+  # The clipboard watchers use pdeathsig; wait for them to disappear so
+  # persist.sh cannot re-offer the demo clip when the clipboard is restored.
+  for ((i = 0; i < 100; i++)); do
+    pgrep -f 'wl-paste .*--watch .*/shell/plugins/clipboard/capture\.sh' >/dev/null 2>&1 || break
+    sleep 0.05
+  done
 }
 
 restart_shell() {
@@ -644,26 +665,29 @@ cleanup() {
       NOTIF_DEMO_ACTIVE=0
     fi
 
-    # Restore clipboard content first (it triggers the clipboard watcher), then
-    # overwrite state files so the original entries win, then restart the
-    # shell so restored files are loaded into memory. Non-demo runs never write
-    # these state files, so they are left untouched.
+    # Restore the theme while the shell is still up so Omarchy's theme hooks
+    # run normally. Demo runs then stop the shell before restoring clipboard
+    # content and state files: an active clipboard plugin could otherwise
+    # re-offer the last demo entry on clear or flush its in-memory demo history
+    # over the restored file. Non-demo runs never write these state files.
     if (( THEME_TOUCHED )); then
       restore_tree "$HOME/.local/state/omarchy/theme-backgrounds" "theme-backgrounds"
     fi
+    restore_theme_now
+
     if (( DEMO )); then
+      stop_shell
       restore_clipboard_content
-      sleep 0.4
+      sleep 0.2
       restore_file "$HOME/.local/state/omarchy/weather/weather.json" "weather.json"
       restore_file "$HOME/.local/state/omarchy/notifications/history.json" "notif-history.json"
       restore_file "$HOME/.local/state/omarchy/notifications/live.json" "notif-live.json"
       restore_file "$HOME/.local/state/omarchy/notifications/quiet.json" "notif-quiet.json"
       restore_file "$HOME/.local/state/omarchy/clipboard-history.json" "clipboard-history.json"
+      SHELL_STOPPED_FOR_RESTORE=1
     fi
 
-    restore_theme_now
-
-    if (( SHELL_STATE_DIRTY )); then
+    if (( SHELL_STATE_DIRTY || SHELL_STOPPED_FOR_RESTORE )); then
       restart_shell
     fi
 
@@ -1029,7 +1053,75 @@ else
 fi
 
 # --- Panels -----------------------------------------------------------------
-capture_panel() { # plugin target height name redactions...
+theme_accent_hex() {
+  local sh="$HOME/.local/state/omarchy/current/theme/shell.toml"
+  local cl="$HOME/.local/state/omarchy/current/theme/colors.toml"
+  local h=""
+  if [[ -f $sh ]]; then
+    h="$(awk '/^\[hyprland\]/{s=1;next} /^\[/{s=0} s && /^[[:space:]]*active-border[[:space:]]*=/{print;exit}' "$sh" 2>/dev/null | grep -oE '#[0-9a-fA-F]{6}' | head -1 || true)"
+  fi
+  if [[ -z $h && -f $cl ]]; then
+    h="$(grep -E '^[[:space:]]*accent[[:space:]]*=' "$cl" 2>/dev/null | grep -oE '#[0-9a-fA-F]{6}' | head -1 || true)"
+  fi
+  printf '%s' "$h"
+}
+
+detect_panel_bottom() { # full screenshot -> bottom border row, if full-width accent line detected
+  local file="$1" accent
+  accent="$(theme_accent_hex || true)"
+  [[ $accent =~ ^#[0-9a-fA-F]{6}$ ]] || return 1
+  magick "$file" -depth 8 -crop "260x${MON_H}+$((PANEL_X + 230))+0" +repage rgb:- 2>/dev/null \
+    | ACCENT="${accent#\#}" W=260 H="$MON_H" python3 -c '
+import os, sys
+w = int(os.environ["W"]); h = int(os.environ["H"])
+a = os.environ["ACCENT"]; ar, ag, ab = int(a[0:2], 16), int(a[2:4], 16), int(a[4:6], 16)
+data = sys.stdin.buffer.read()
+if len(data) < w * h * 3:
+    sys.exit(1)
+counts = []
+for y in range(h):
+    row = data[y * w * 3:(y + 1) * w * 3]
+    n = 0
+    for x in range(w):
+        i = x * 3; r, g, b = row[i], row[i + 1], row[i + 2]
+        if abs(r - ar) + abs(g - ag) + abs(b - ab) <= 90:
+            n += 1
+    counts.append(n)
+for y in range(h - 1):
+    if counts[y] >= 252 and counts[y + 1] >= 252:
+        print(y + 1)
+        break
+' || return 1
+}
+
+reference_typography() {
+  local sh="$HOME/.local/state/omarchy/current/theme/shell.toml"
+  [[ -f $sh ]] || return 0
+  local base scale extra
+  base="$(awk -F= '/^\[font\]/{s=1;next} /^\[/{s=0} s && $1 ~ /^[[:space:]]*base-size[[:space:]]*$/ {gsub(/[[:space:]]/,"",$2); print $2; exit}' "$sh" 2>/dev/null || true)"
+  scale="$(awk -F= '/^\[spacing\]/{s=1;next} /^\[/{s=0} s && $1 ~ /^[[:space:]]*scale[[:space:]]*$/ {gsub(/[[:space:]]/,"",$2); print $2; exit}' "$sh" 2>/dev/null || true)"
+  [[ -z $base || $base == 12 ]] || return 1
+  [[ -z $scale || $scale == 1 || $scale == 1.0 ]] || return 1
+  extra="$(awk '/^\[spacing\]/{s=1;next} /^\[/{s=0} s' "$sh" 2>/dev/null \
+    | grep -vE '^[[:space:]]*(#|$)' \
+    | grep -vE '^[[:space:]]*(scale|scale-with-font)[[:space:]]*=' || true)"
+  [[ -z $extra ]]
+}
+
+audio_reference_layout() {
+  local sinks sources streams
+  sinks="$(pactl list short sinks 2>/dev/null | wc -l)"
+  sources="$(pactl list short sources 2>/dev/null | awk '$2 !~ /\.monitor$/' | wc -l)"
+  streams="$(pactl list short sink-inputs 2>/dev/null | wc -l)"
+  (( sinks == 1 && sources == 1 && streams == 0 ))
+}
+
+network_reference_layout() {
+  command -v nmcli >/dev/null 2>&1 || return 1
+  nmcli -t -f TYPE,STATE device status 2>/dev/null | grep -qx 'wifi:connected'
+}
+
+capture_panel() { # plugin target height(auto:N) name redactions...
   local plugin="$1" target="$2" height="$3" name="$4"; shift 4
   if ! plugin_enabled "$plugin"; then
     warn "panel $name skipped: $plugin is not enabled in the bar"
@@ -1043,9 +1135,40 @@ capture_panel() { # plugin target height name redactions...
   omarchy-shell -q shell hide "$target" >/dev/null 2>&1 || true
   OPEN_PANEL_TARGET=""
   sleep 0.35
-  crop_panel "$RAW/panel-$name.png" "$PANEL_X" "$height" "$WORK/panel-$name.png"
-  if (($#)); then
-    redact_boxes "$WORK/panel-$name.png" "$WORK/panel-$name-redacted.png" "$@"
+  local crop_h="$height" bottom=""
+  if [[ $crop_h == auto:* ]]; then
+    local fallback="${crop_h#auto:}"
+    bottom="$(detect_panel_bottom "$RAW/panel-$name.png" || true)"
+    if [[ $bottom =~ ^[0-9]+$ ]] && (( bottom > 80 && bottom + 18 <= MON_H )); then
+      crop_h=$((bottom + 18))
+      log "panel $name: auto-cropped to ${crop_h}px (accent border at y=$bottom)"
+    else
+      crop_h="$fallback"
+      [[ $crop_h =~ ^[0-9]+$ ]] || die "invalid fallback height for panel $name: $height"
+      bottom=$((crop_h - 18))
+      warn "panel $name: accent border not detected; using fallback crop ${crop_h}px — inspect the candidate before publishing"
+    fi
+  else
+    [[ $crop_h =~ ^[0-9]+$ ]] || die "invalid height for panel $name: $height"
+    bottom=$((crop_h - 18))
+  fi
+  crop_panel "$RAW/panel-$name.png" "$PANEL_X" "$crop_h" "$WORK/panel-$name.png"
+  local -a boxes=()
+  local spec x w start margin bh
+  for spec in "$@"; do
+    if [[ $spec == block:* ]]; then
+      IFS=: read -r _ x w start margin <<<"$spec"
+      [[ $x =~ ^[0-9]+$ && $w =~ ^[0-9]+$ && $start =~ ^[0-9]+$ && $margin =~ ^[0-9]+$ ]] \
+        || die "invalid block redaction: $spec"
+      bh=$((bottom - margin - start))
+      (( bh > 0 )) || die "non-positive block redaction height: $spec (panel bottom $bottom)"
+      boxes+=("${w}x${bh}+${x}+${start}")
+    else
+      boxes+=("$spec")
+    fi
+  done
+  if ((${#boxes[@]})); then
+    redact_boxes "$WORK/panel-$name.png" "$WORK/panel-$name-redacted.png" "${boxes[@]}"
     to_webp "$WORK/panel-$name-redacted.png" "$PROCESSED/panels/$name.webp" 86
   else
     to_webp "$WORK/panel-$name.png" "$PROCESSED/panels/$name.webp" 86
@@ -1058,18 +1181,40 @@ if (( DEMO )); then
 else
   warn "panel weather skipped: demo weather is disabled (--no-demo)"
 fi
-# Redaction boxes are measured in the 720 px panel crop for the validated
-# Omarchy 4.6.1-1 layout. Audio device lists grow or shrink with the hardware
-# present, so use broad bands covering the whole device-list text area rather
-# than boxes tied to one row count. Network and Bluetooth likewise cover the
-# entire known-networks / connected-device region.
-capture_panel stark.audio omarchy.audio 414 audio \
-  "360x74+205+139" "360x146+205+262"
-# Network: SSID header, IP address, gateway, and the known-networks list.
-capture_panel stark.network omarchy.network 362 network \
-  "82x22+221+31" "80x20+296+129" "64x20+477+129" "330x96+205+262"
-# Bluetooth: connected-device list.
-capture_panel stark.bluetooth omarchy.bluetooth 214 bluetooth "360x100+205+108"
+# Auto-redacted panels. Boxes are measured in the 720 px crop for the
+# reference Omarchy 4.6.1-1 layout at default typography/spacing (font base 12,
+# spacing scale 1). The accent bottom border is detected to crop the panel to
+# its real height (+18 px margin); block redactions then cover everything from
+# their anchor down to 8 px above the border, so lists with more rows stay
+# hidden. Layouts that differ from the reference (more audio devices/streams,
+# no active Wi-Fi, custom typography/spacing, unknown accent) are skipped with
+# a warning instead of guessing at redaction positions.
+if plugin_enabled stark.audio; then
+  if audio_reference_layout && reference_typography; then
+    capture_panel stark.audio omarchy.audio auto:346 audio \
+      "350x40+186+140" "350x40+186+257"
+  else
+    warn "panel audio skipped: automatic redaction is validated only for one output sink, one input source, no playback streams and default typography/spacing; capture and redact manually"
+  fi
+fi
+if plugin_enabled stark.network; then
+  if network_reference_layout && reference_typography; then
+    # SSID title (full elided width before hero actions), IP, gateway, and every
+    # network row from below the DNS pills down to the panel bottom.
+    capture_panel stark.network omarchy.network auto:362 network \
+      "196x24+218+29" "100x24+276+127" "104x24+440+127" "block:187:346:228:8"
+  else
+    warn "panel network skipped: automatic redaction requires an active Wi-Fi connection and default typography/spacing; capture and redact manually"
+  fi
+fi
+if plugin_enabled stark.bluetooth; then
+  if reference_typography; then
+    # Everything below the hero: connected, paired, discovered device rows.
+    capture_panel stark.bluetooth omarchy.bluetooth auto:214 bluetooth "block:187:346:80:8"
+  else
+    warn "panel bluetooth skipped: automatic redaction requires default typography/spacing; capture and redact manually"
+  fi
+fi
 capture_panel stark.monitor omarchy.monitor 370 display
 capture_panel stark.power omarchy.power 457 power
 capture_panel stark.elsewhen omarchy.elsewhen 551 world-clock
@@ -1166,7 +1311,7 @@ if (( NOTIF_CAPTURE )); then
     record_gif "$RAW/notifications.mp4" "$ANIM_OUT/notifications.gif" 576 288 15 || true
   fi
 else
-  if [[ -n $NOTIF_BASELINE ]] && (( NOTIF_BASELINE > 0 || NOTIF_DND == on )); then
+  if [[ ${NOTIF_DND:-} == on ]] || { [[ ${NOTIF_BASELINE:-} =~ ^[0-9]+$ ]] && (( NOTIF_BASELINE > 0 )); }; then
     log "notifications capture skipped to preserve your active/quiet notifications"
   elif (( ! HAS_NOTIF )); then
     log "notifications capture skipped: stark.notifications is not active"
