@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "shared": {
-    "shell/Commons": "08cd32dc401ac4f36354cbb77b29e82957024b040f7b039fb95f8234b600ba92",
-    "shell/Ui": "f19441846c9e2314c30edbf67644f30b74277ba9d991e50ea2db2ec082f23db8",
-    "shell/services": "9e7c18e58b82b42a722cf783cb1f60100f2e36b79d2ba21d33296c1ee8ce8ce8",
-    "shell/shell.qml": "d6d99af10ca020ca2c578bc7f67bf674d954efc206012a71af6769c662c37c37"
+    "shell/Commons": "407a7a75db2bb65d4180537bec69dac36bac498c4e943866f309b0e0526efc10",
+    "shell/Ui": "92078ac64b4e3f5252b7cb7c5dfd2cf3f20391b9836a8fb36c3f64af71f3e608",
+    "shell/services": "6a0400d8fa7257c9353fdf52fd14a8a7f0bb353c5c5b9f05e51d13179f7b9479",
+    "shell/shell.qml": "a4b943244aa023c10f1af4dc933d86903e7b2adc2540326b9031f6b64a8608f2"
   },
   "components": {
     "visualizer": {
@@ -25,9 +25,9 @@
       "version": "0.1.1"
     },
     "island": {
-      "content": "912c1786981e2bb842b9c35e2b1ed37693def5d63dc5cba9bb93fef915e20c06",
+      "content": "e166cf4e4146d77438cc430a160f42cc5233d1f41812027294d84b8d65ec15dc",
       "inputs": {
-        "shell/plugins/bar": "573e3de01b9d048b9af37d1c3e8f34bc5029e448ba6f674dfcbc365fab8d651d"
+        "shell/plugins/bar": "900bbedf80db101fb92fbc6122bd3b06d22a7bb4d1ca9e116769aeeeecaed248"
       },
       "contract": 1,
       "transitions": [
@@ -54,63 +54,107 @@
           "design_verified": true,
           "same_host_contract": true,
           "review": "Keep panel shortcut handlers mounted when the bar strip is hidden and exclude the strip from input."
+        },
+        {
+          "from": "912c1786981e2bb842b9c35e2b1ed37693def5d63dc5cba9bb93fef915e20c06",
+          "to": "e166cf4e4146d77438cc430a160f42cc5233d1f41812027294d84b8d65ec15dc",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Port Omarchy 4.6.1 bar behavior onto the spanning Stark notch surface; preserve configurable font, notch depth, minimum width and embedded island hooks."
         }
       ],
       "requires": {},
-      "version": "0.1.4"
+      "version": "0.1.5"
     },
     "launcher": {
-      "content": "e34f472bbe6e0933275c10a315becfdf0b1b5a5c23666027846755f4d59eb33a",
+      "content": "2da342f4b28546c2f3e505bffc4b31409686a2eac5f4d8f2cc51d703584f439c",
       "inputs": {
-        "shell/plugins/menu": "4977afb2dfc89337f49c8464ece822e189d7201c44c73afcde4b303e84ed3a0f"
+        "shell/plugins/menu": "c5bd41c7c482760936ac3f4dd9d341f79e974ddb2bbdf56349a8faff9b29ab7b"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "e34f472bbe6e0933275c10a315becfdf0b1b5a5c23666027846755f4d59eb33a",
+          "to": "2da342f4b28546c2f3e505bffc4b31409686a2eac5f4d8f2cc51d703584f439c",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 menu behavior with the Stark embedded panel bridge and keyboard Apps provider."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "calendar": {
-      "content": "1faa576ff08e7774f4c0bbe17a8dd68d6d47b45cad66dc93e4ff932db634aa6d",
+      "content": "f106815893cd73cbf527be9f4da09f52cc7352d7a5d511fff9fa508af7b02357",
       "inputs": {
-        "shell/plugins/panels/clock": "4222fc663d5a3cfcba06888bec8a285fbf495e45196e0796184b0922599e74f3"
+        "shell/plugins/panels/clock": "7bcbbe8063e895cff589397e57fce9e21d99ba7ab45a22aeff90b9c723518528"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "1faa576ff08e7774f4c0bbe17a8dd68d6d47b45cad66dc93e4ff932db634aa6d",
+          "to": "f106815893cd73cbf527be9f4da09f52cc7352d7a5d511fff9fa508af7b02357",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 clock updates with the Stark embedded calendar surface and guarded hover-reveal compatibility helper."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "audio": {
-      "content": "5a30eeb7c3ec65828cc9127d89e30d676b28b533868f29f302c6979343f727d0",
+      "content": "4a290d541c64075f5d4a0f6dd634ce994b75e4e88dd7f773881cb3040dc8756b",
       "inputs": {
-        "shell/plugins/panels/audio": "7fa4fd2d138d01cf418df9d09b6b044d54010e4aab7b696c31383e9f26ce2e49"
+        "shell/plugins/panels/audio": "432746c5240ad1e6dc15e7b3169e7e7b83657c57d5968f54a44e496f6cf26a6f"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "5a30eeb7c3ec65828cc9127d89e30d676b28b533868f29f302c6979343f727d0",
+          "to": "4a290d541c64075f5d4a0f6dd634ce994b75e4e88dd7f773881cb3040dc8756b",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 audio updates with the Stark embedded panel host."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "network": {
-      "content": "390a94720828af70b686a77c82d147dcb236c3d62a7c3793bb82871bf4fc2902",
+      "content": "85e6cf206108e15870640ae1439d15849edde3bd07efb640111633d45897b724",
       "inputs": {
-        "shell/plugins/panels/network": "62aa8702260b6988e7b6907efe3a01a74085be2c7e6e9ed9221642a1bfff2c54"
+        "shell/plugins/panels/network": "5144ee29c059736cc3241b2299bc18719108e004d571e1483a4fc88ffce062b0"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "390a94720828af70b686a77c82d147dcb236c3d62a7c3793bb82871bf4fc2902",
+          "to": "85e6cf206108e15870640ae1439d15849edde3bd07efb640111633d45897b724",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 network and scanner updates with the Stark embedded panel host and deferred scanner release."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "bluetooth": {
-      "content": "0d9964b7a4e2a319f1df8742eac4a411d5ce7aac73a9de8598b437e5855ed706",
+      "content": "3125b72bd24bf75b79d1f6f365f72081f45a40450b8c5acad2b6648ee6005fee",
       "inputs": {
-        "shell/plugins/panels/bluetooth": "92e1c2dcf3b7d6ff23237bc6145524415f6b07a866f2528c1b60510fd225fc9b"
+        "shell/plugins/panels/bluetooth": "5bbfbfdba630a40bb8b797f6d39e06821b705dd00b9151e1f472ce4715fa8875"
       },
       "contract": 1,
       "transitions": [
@@ -129,84 +173,146 @@
           "design_verified": true,
           "same_host_contract": true,
           "review": "Report a lost Bluetooth device through the existing 1.5-second island notice queue."
+        },
+        {
+          "from": "0d9964b7a4e2a319f1df8742eac4a411d5ce7aac73a9de8598b437e5855ed706",
+          "to": "3125b72bd24bf75b79d1f6f365f72081f45a40450b8c5acad2b6648ee6005fee",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 Bluetooth updates with the Stark embedded panel, adapter power state and island notice hooks."
         }
       ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.2"
+      "version": "0.1.3"
     },
     "display": {
-      "content": "9bdd70a08177b8ee1152d41a5b7e61f6ce4cb292e6b488b2bb695abdac96469d",
+      "content": "2a062930e04aee4bcc23050334d1572fd80edfa71cde6ccb400a0c78dada629c",
       "inputs": {
-        "shell/plugins/panels/monitor": "9ec9c1c0d7d1e2b79228ecd9b60b693b7d62abad74c447a7fdc3076ef1b1ffeb"
+        "shell/plugins/panels/monitor": "b197223a9cfbc7651428494ccbdf969a82ee8b8e1df3a375a94db95bb9dbd35c"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "9bdd70a08177b8ee1152d41a5b7e61f6ce4cb292e6b488b2bb695abdac96469d",
+          "to": "2a062930e04aee4bcc23050334d1572fd80edfa71cde6ccb400a0c78dada629c",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 display updates with the Stark embedded panel host."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "battery": {
-      "content": "784faa656f15d991c05e166655b1e814ff783a0f77f3af8b46327a2bea04692f",
+      "content": "a1487677810df72ef04e92117f5d9a7fef7891258170a7185761b7e95d2d39c2",
       "inputs": {
-        "shell/plugins/panels/power": "b5b9ac92e64044f85ad0c9fe7ae4bfd471b6127a8f253745145de2789773e629"
+        "shell/plugins/panels/power": "90234e3d35825d12a5157151cc56a1c5cc26824825cff7788a60533f7dc3870f"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "784faa656f15d991c05e166655b1e814ff783a0f77f3af8b46327a2bea04692f",
+          "to": "a1487677810df72ef04e92117f5d9a7fef7891258170a7185761b7e95d2d39c2",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 power updates with the Stark embedded panel host."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "weather": {
-      "content": "c608022d088f37b63ee9c2c0dfbe269382b8152ff3e48d6de681ec548d838549",
+      "content": "03eaea890757f0ba87aefbda0a0bd9440a44ecf2daabfab5b9eecb3069a44d7f",
       "inputs": {
-        "shell/plugins/panels/weather": "5af9ad143df844c319efda0c31ed6b60df03b71c5b43d1af471af692ff50549f"
+        "shell/plugins/panels/weather": "df76ba44e50f6d148b3ec90fb8c882b1fa23e8f68f94b408d4ff1eb2f39ef688"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "c608022d088f37b63ee9c2c0dfbe269382b8152ff3e48d6de681ec548d838549",
+          "to": "03eaea890757f0ba87aefbda0a0bd9440a44ecf2daabfab5b9eecb3069a44d7f",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 weather updates with the Stark embedded panel host and guarded hover-reveal compatibility helper."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "world-clock": {
-      "content": "65ea16f227d4e6dece835132b8e48e831b0049aa4727d4f3ee23e71aa3d29d9f",
+      "content": "d5aa074a0823bc0cb5f5d78fc1553716884fa66ce8f7bf3f984ee29f8022f5a4",
       "inputs": {
-        "shell/plugins/panels/elsewhen": "740f5cb5047543462bee126bbaae1fa14cbc699abd0ae1f0ab5fa7670debba70"
+        "shell/plugins/panels/elsewhen": "f1ab6604ba4c1d88a0aec21c1537e85dcd2b36f307f0ec884a482f14870df945"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "65ea16f227d4e6dece835132b8e48e831b0049aa4727d4f3ee23e71aa3d29d9f",
+          "to": "d5aa074a0823bc0cb5f5d78fc1553716884fa66ce8f7bf3f984ee29f8022f5a4",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 world-clock updates with the Stark embedded panel host."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "agents": {
-      "content": "f09a7a2d78e335fd4f7a6a991ef6dad4357ec0610853389a8f6cb8546e010b2c",
+      "content": "232c59fde15020dac16c8d125c12b0bdb90d70caac0128e6cb0c2c876780ee11",
       "inputs": {
-        "shell/plugins/agents": "ec06d72c538db8eb18a453444c9fa1646c54986774a78721e6a58711a70cd01d"
+        "shell/plugins/agents": "d858e4c5d90f7fa3decddee6566ad6676d4842607c0ca9ccead4ae4ef45b62ed"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "f09a7a2d78e335fd4f7a6a991ef6dad4357ec0610853389a8f6cb8546e010b2c",
+          "to": "232c59fde15020dac16c8d125c12b0bdb90d70caac0128e6cb0c2c876780ee11",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 agents behavior and assets with the Stark embedded panel host, local Tailscale icon and focus handling."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "wifiqr": {
-      "content": "1637cbc06fe117ff40640654c4bbe208872c417cbc11be203ea85240112bf4ee",
+      "content": "b497a437b240d7491dda8a1b61d2f16ff310da88cf504ffa078ab36e06f81f7f",
       "inputs": {
-        "shell/plugins/panels/wifiqr": "756ecbadca01ed85928283d50b472cf7bb2ba6a3beb2fdfc83ae05b31709e8db"
+        "shell/plugins/panels/wifiqr": "5c917d3fd1219800fa6b6e8b266cfbb95b7d8dd1dd95d684081f3c50d922f762"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "1637cbc06fe117ff40640654c4bbe208872c417cbc11be203ea85240112bf4ee",
+          "to": "b497a437b240d7491dda8a1b61d2f16ff310da88cf504ffa078ab36e06f81f7f",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 Wi-Fi QR updates with Stark theme-derived colors and the embedded panel host."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "system-monitor": {
       "content": "c76f3064994da7841bec08b33e32693f7ff430d72d15937f617d6b4de2e0bff2",
@@ -219,16 +325,25 @@
       "version": "0.1.0"
     },
     "notifications": {
-      "content": "d405f8afa493c809cf1aafa7f5ccdebd53c9d493718cffde6a03d9ebc4e02e55",
+      "content": "ba0ec1e5ca2de714f9bf51cdd20a9f53456cbe63f0deb8a4381bb4799d739d45",
       "inputs": {
-        "shell/plugins/notifications": "75d27bcc7862a5d428c86458a11af5054bc9ff0aaccfd64655a1cc46defdbca8"
+        "shell/plugins/notifications": "234cd2251bf64a8097eda3ba844d941d3390fbde49d14949f0ad77a9b8daa557"
       },
       "contract": 1,
-      "transitions": [],
+      "transitions": [
+        {
+          "from": "d405f8afa493c809cf1aafa7f5ccdebd53c9d493718cffde6a03d9ebc4e02e55",
+          "to": "ba0ec1e5ca2de714f9bf51cdd20a9f53456cbe63f0deb8a4381bb4799d739d45",
+          "classification": "functional",
+          "design_verified": true,
+          "same_host_contract": true,
+          "review": "Merge Omarchy 4.6.1 notification sizing and boot-cover layer with the Stark island deck host and notice behavior."
+        }
+      ],
       "requires": {
         "island": 1
       },
-      "version": "0.2.1"
+      "version": "0.2.2"
     }
   }
 }

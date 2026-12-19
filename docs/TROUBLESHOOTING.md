@@ -91,6 +91,6 @@ to run the entire installer or bypass a version/source mismatch.
 
 ### Bluetooth shows off with a connected device
 
-Stark Bluetooth 0.1.1 reads the adapter's BlueZ power property directly. One event-driven observer is shared by all displays. It uses Python's GObject introspection bindings (Arch package `python-gobject`). If the observer is unavailable, the widget falls back to the Quickshell adapter. The native Omarchy power command still handles deliberate switch actions.
+Stark Bluetooth 0.1.3 reads the adapter's BlueZ power property directly. One event-driven observer is shared by all displays. It uses Python's GObject introspection bindings (Arch package `python-gobject`). If the observer is unavailable, the widget falls back to the Quickshell adapter. The native Omarchy power command still handles deliberate switch actions.
 
 Run `omarchy-shell omarchy.bluetooth connectionStatus` to see the adapter path, power source, effective power, Quickshell's cached reading, icon, and connected-device count. The output identifies which source the widget actually used. The observer never toggles the radio or changes an audio profile.

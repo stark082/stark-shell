@@ -33,7 +33,7 @@
    moduleName: "omarchy.audio"
    ipcTarget: "omarchy.audio"
  
-@@ -377,6 +400,8 @@
+@@ -367,6 +390,8 @@
      } else {
        clearDisplayAudioModels()
      }
@@ -42,7 +42,7 @@
    }
  
    // Clamp / repair the cursor whenever any list refreshes underneath us.
-@@ -759,8 +784,9 @@
+@@ -738,8 +763,9 @@
      anchorItem: button
      owner: root
      bar: root.bar

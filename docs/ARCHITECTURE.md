@@ -8,7 +8,7 @@ widgets continue using Omarchy's services and cloned host capabilities.
 
 The first installation defaults to a standalone visualizer on the native bar.
 The island is a deliberate optional replacement bar, not an installer assumption.
-It is derived from the verified 4.5.0-3 native Bar and preserves native slot pools,
+It is derived from the verified 4.6.1-1 native Bar and preserves native slot pools,
 widget dragging, layout sections, tray, bar modes, and service API forwarding.
 
 ```text
@@ -49,7 +49,7 @@ prototype manifests and file hashes, not personal shell configuration or tokens.
 
 ## Why managed copies
 
-The installed 4.5 CLI catalog uses `find -L` for root-level plugin directories,
+The installed 4.6 CLI catalog uses `find -L` for root-level plugin directories,
 which suggests root-directory symlinks can be discovered. But the validator
 explicitly prohibits links inside plugins, and watcher/update behavior of a
 linked monorepo root is not a documented installation guarantee. A link also

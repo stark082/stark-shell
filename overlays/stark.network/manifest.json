@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.network",
   "name": "Stark Network",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Stark Shell contributors; Omarchy",
   "description": "Wi-Fi list and connection state",
   "kinds": [

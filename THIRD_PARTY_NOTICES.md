@@ -2,7 +2,7 @@
 
 Stark Shell's original integration and packaging code is GPL-3.0-only.
 
-- **Omarchy** — https://github.com/omacom/omarchy, package 4.5.0-3 / plugin versions
+- **Omarchy** — https://github.com/omacom/omarchy, package 4.6.1-1 / plugin versions
   recorded per component in `packaging/upstreams.lock.json`. MIT, Copyright David
   Heinemeier Hansson. See `licenses/Omarchy-MIT.txt`. Native source references and
   patches preserve the original code's MIT terms.

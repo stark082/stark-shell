@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fold the verified Omarchy 4.6.1 plugin merges into the 4.6.1-1 compatibility catalog, preserving the Stark notch, island, notification delivery and configurable bar styling; the prototype dock remains excluded.
+- Add Omarchy 4.6.1 agent provider assets, passwordless-login indicator, notification island sizing and shared layout updates.
 - Add private adoption reports and explicit in-place enrollment of reviewed prototype files.
 - Add opt-in Omarchy update events, pre-update checkpoints, independent plugin compatibility decisions and reversible generations.
 - Preserve local settings and extras with scoped merges, design-reviewed transitions and recoverable atomic directory exchange.

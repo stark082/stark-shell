@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.audio",
   "name": "Stark Audio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Stark Shell contributors; Omarchy",
   "description": "Volume slider, output picker, per-app mixer",
   "kinds": [

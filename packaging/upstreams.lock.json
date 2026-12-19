@@ -2,9 +2,9 @@
   "schema": 1,
   "release": "0.1.0",
   "environment": {
-    "omarchy": "4.5.0-3",
+    "omarchy": "4.6.1-1",
     "quickshell": "0.3.2",
-    "hyprland": "0.56.2"
+    "hyprland": "0.57.2"
   },
   "components": {
     "visualizer": {
@@ -61,7 +61,7 @@
           "qmldir"
         ],
         "purpose": "CAVA/PipeWire visualization and media-window focus",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       },
       "additional_upstreams": [
         {
@@ -96,15 +96,15 @@
       "files": {
         "Bar.qml": {
           "source": "shell/plugins/bar/Bar.qml",
-          "source_sha256": "865998cec3114a395e130e1ff16f92486c3fad8da59400035b95c11522c2b235",
-          "sha256": "78d56cd27b6cf667cffb8d4ae7dbb0ec904ff423184b1cb852ee8d6395c1445f",
+          "source_sha256": "c6de96efd2f7f52fe64e83c580a37b80a9f209560a3d6d0012f3c77d472986dd",
+          "sha256": "ba53c30f1062ea5be5ebbeafe95593d7eee090e0e9044d843748c42df39e2777",
           "executable": false,
           "patch": "patches/stark.bar/Bar.qml.patch"
         },
         "BarModel.js": {
           "source": "shell/plugins/bar/BarModel.js",
-          "source_sha256": "9394b2ca8256518bbe04a8b11f4b740e20c2d9c0859372eda475dc33200471b8",
-          "sha256": "9394b2ca8256518bbe04a8b11f4b740e20c2d9c0859372eda475dc33200471b8",
+          "source_sha256": "c54906d2e6ad196cfd22a8e4b9589d8fb5ed76f898d8b9b5e2a1593e0920236e",
+          "sha256": "c54906d2e6ad196cfd22a8e4b9589d8fb5ed76f898d8b9b5e2a1593e0920236e",
           "executable": false
         },
         "BarShape.qml": {
@@ -141,8 +141,8 @@
         },
         "indicators/PasswordlessSudo.qml": {
           "source": "shell/plugins/bar/indicators/PasswordlessSudo.qml",
-          "source_sha256": "3c6fc9cb15081ca8bebbce3f712c1370969b7fe3b04520a73593b8e09c8a9b4e",
-          "sha256": "3c6fc9cb15081ca8bebbce3f712c1370969b7fe3b04520a73593b8e09c8a9b4e",
+          "source_sha256": "60b929612735dcc91434682d49b8aff7eefad34e9b774f7a70c1362c5232e5e6",
+          "sha256": "60b929612735dcc91434682d49b8aff7eefad34e9b774f7a70c1362c5232e5e6",
           "executable": false
         },
         "indicators/Reminder.qml": {
@@ -153,14 +153,14 @@
         },
         "indicators/RemoteSession.qml": {
           "source": "shell/plugins/bar/indicators/RemoteSession.qml",
-          "source_sha256": "c464abb97062bea847c596e26e1f92e0a9de0487fbcc855bcaf91ad400359b1b",
-          "sha256": "c464abb97062bea847c596e26e1f92e0a9de0487fbcc855bcaf91ad400359b1b",
+          "source_sha256": "642f3d7b045d82299772a9a5054cfdcd1cfb9c24ed797048cd9d2ff1087bdd39",
+          "sha256": "642f3d7b045d82299772a9a5054cfdcd1cfb9c24ed797048cd9d2ff1087bdd39",
           "executable": false
         },
         "indicators/ScreenRecording.qml": {
           "source": "shell/plugins/bar/indicators/ScreenRecording.qml",
-          "source_sha256": "c68a8656764ccea79d052531c2f8603d36f815185bebf183f8bb80c3f18e1247",
-          "sha256": "c68a8656764ccea79d052531c2f8603d36f815185bebf183f8bb80c3f18e1247",
+          "source_sha256": "3fa3f3a0fd8f5a2ca35bf6250b0a183e54ac890a2071fa7d7fce227632ddab10",
+          "sha256": "3fa3f3a0fd8f5a2ca35bf6250b0a183e54ac890a2071fa7d7fce227632ddab10",
           "executable": false
         },
         "indicators/StayAwake.qml": {
@@ -171,7 +171,7 @@
         },
         "manifest.json": {
           "overlay": "overlays/stark.bar/manifest.json",
-          "sha256": "e70263b3971c9986f416e21640ea03a7c786d79ab2f7d9022ece27d69c471d94",
+          "sha256": "ee3e946d396f358a2c09b9321b21e8e23394ae3c2e3e8ac5da13c1061451f750",
           "executable": false
         },
         "menu-bridge/Bridge.qml": {
@@ -192,20 +192,20 @@
         },
         "widgets/ActiveWindow.qml": {
           "source": "shell/plugins/bar/widgets/ActiveWindow.qml",
-          "source_sha256": "c14da43b569c4a028f0c51eb176ba9a9fe12701b705f3fa6569555ecdabf54ee",
-          "sha256": "c14da43b569c4a028f0c51eb176ba9a9fe12701b705f3fa6569555ecdabf54ee",
+          "source_sha256": "904a8246f2441d59735c12829b579c9876ded0971b7d2f1e6efaefdede1706c2",
+          "sha256": "904a8246f2441d59735c12829b579c9876ded0971b7d2f1e6efaefdede1706c2",
           "executable": false
         },
         "widgets/Indicators.manifest.json": {
           "source": "shell/plugins/bar/widgets/Indicators.manifest.json",
-          "source_sha256": "b192e657959b2d5639cbccb2d59045723adc626a7760d358ed9df53643657228",
-          "sha256": "b192e657959b2d5639cbccb2d59045723adc626a7760d358ed9df53643657228",
+          "source_sha256": "d46835cbf2579bb7ddc73bab13214bb65e3a6bdb81edec0cf3ea23cab59b216b",
+          "sha256": "d46835cbf2579bb7ddc73bab13214bb65e3a6bdb81edec0cf3ea23cab59b216b",
           "executable": false
         },
         "widgets/Indicators.qml": {
           "source": "shell/plugins/bar/widgets/Indicators.qml",
-          "source_sha256": "1425a32ee64630d2ce083aba016209b4367b1d451d307549a05db596f9916893",
-          "sha256": "1425a32ee64630d2ce083aba016209b4367b1d451d307549a05db596f9916893",
+          "source_sha256": "664dafd0453ec2391bd57c8cf89c2f1b7c0e7cbcdf36b9d5b7db9a80948024cc",
+          "sha256": "664dafd0453ec2391bd57c8cf89c2f1b7c0e7cbcdf36b9d5b7db9a80948024cc",
           "executable": false
         },
         "widgets/KeyboardLayout.manifest.json": {
@@ -216,8 +216,8 @@
         },
         "widgets/KeyboardLayout.qml": {
           "source": "shell/plugins/bar/widgets/KeyboardLayout.qml",
-          "source_sha256": "3717d02d5dfd43892283706a7bee78c85ba4f6c51202badd45a25dd96f521992",
-          "sha256": "3717d02d5dfd43892283706a7bee78c85ba4f6c51202badd45a25dd96f521992",
+          "source_sha256": "e16513552ff3e08cef2b2f89ad91eb4a2d13a6474ce85c27ee9aea88fe8374d8",
+          "sha256": "e16513552ff3e08cef2b2f89ad91eb4a2d13a6474ce85c27ee9aea88fe8374d8",
           "executable": false
         },
         "widgets/KeyboardLayoutModel.js": {
@@ -234,8 +234,8 @@
         },
         "widgets/Microphone.qml": {
           "source": "shell/plugins/bar/widgets/Microphone.qml",
-          "source_sha256": "2beeac535ef93a9680c8f6528c693c1c7b32f5aece75f06d9e86419838b363e9",
-          "sha256": "2beeac535ef93a9680c8f6528c693c1c7b32f5aece75f06d9e86419838b363e9",
+          "source_sha256": "4d314cdcce9fb58df7c801a8d01561057671b3c7a3b8591eecc32ce7e6787330",
+          "sha256": "4d314cdcce9fb58df7c801a8d01561057671b3c7a3b8591eecc32ce7e6787330",
           "executable": false
         },
         "widgets/Spacer.manifest.json": {
@@ -258,8 +258,8 @@
         },
         "widgets/SystemUpdate.qml": {
           "source": "shell/plugins/bar/widgets/SystemUpdate.qml",
-          "source_sha256": "20b4b7b1e8e5a9e7ac87eac64d7c23edf98cbad72072bf64d88b35c260830950",
-          "sha256": "20b4b7b1e8e5a9e7ac87eac64d7c23edf98cbad72072bf64d88b35c260830950",
+          "source_sha256": "f90c4c0e4f62f10fc088942e5ac2d3923fd7d5cc76f170266a38192021540ba1",
+          "sha256": "f90c4c0e4f62f10fc088942e5ac2d3923fd7d5cc76f170266a38192021540ba1",
           "executable": false
         },
         "widgets/Tray.manifest.json": {
@@ -270,14 +270,14 @@
         },
         "widgets/Tray.qml": {
           "source": "shell/plugins/bar/widgets/Tray.qml",
-          "source_sha256": "bb0a6d360d885df58ac8ab44ff1a3668a3d913c36257a15e6282c4720dba8d2f",
-          "sha256": "bb0a6d360d885df58ac8ab44ff1a3668a3d913c36257a15e6282c4720dba8d2f",
+          "source_sha256": "e6c6e4f4797fd18bb5fd7cc1717a7bb59a28e2ad85191b67c59c2bcde4bb0b6a",
+          "sha256": "e6c6e4f4797fd18bb5fd7cc1717a7bb59a28e2ad85191b67c59c2bcde4bb0b6a",
           "executable": false
         },
         "widgets/TrayModel.js": {
           "source": "shell/plugins/bar/widgets/TrayModel.js",
-          "source_sha256": "e2a06e56334a37f41f057ba7ef128a870b9b37e6e489dd502dfde979b5af7247",
-          "sha256": "e2a06e56334a37f41f057ba7ef128a870b9b37e6e489dd502dfde979b5af7247",
+          "source_sha256": "3512132cff5cb23dce82f59c1e37403dab779a9c02ece917db2e724e368af2e8",
+          "sha256": "3512132cff5cb23dce82f59c1e37403dab779a9c02ece917db2e724e368af2e8",
           "executable": false
         },
         "widgets/Workspaces.manifest.json": {
@@ -288,14 +288,20 @@
         },
         "widgets/Workspaces.qml": {
           "source": "shell/plugins/bar/widgets/Workspaces.qml",
-          "source_sha256": "a320502697738957ad4e04ce68ce06cd9163e8b2fddccac72bc888224778d96d",
-          "sha256": "a320502697738957ad4e04ce68ce06cd9163e8b2fddccac72bc888224778d96d",
+          "source_sha256": "308d2f2c7a236f752145a92e300039ccbee33a30c54df08ba0ef765102ace435",
+          "sha256": "308d2f2c7a236f752145a92e300039ccbee33a30c54df08ba0ef765102ace435",
+          "executable": false
+        },
+        "indicators/PasswordlessLogin.qml": {
+          "source": "shell/plugins/bar/indicators/PasswordlessLogin.qml",
+          "source_sha256": "f2978444200f5afc1b32c0b9fbc27bfc86b7d1829eff3a60edd692b98b05eb44",
+          "sha256": "f2978444200f5afc1b32c0b9fbc27bfc86b7d1829eff3a60edd692b98b05eb44",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "Bar.qml",
@@ -308,7 +314,7 @@
           "menu-bridge/qmldir"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       },
       "additional_upstreams": [
         {
@@ -345,39 +351,39 @@
       "files": {
         "BarWidget.qml": {
           "source": "shell/plugins/menu/BarWidget.qml",
-          "source_sha256": "12e95ff07365eeb60d102d9a4d5f07d65fed5f3eb3f9b9b25c6ac698e0e5b9ee",
-          "sha256": "12e95ff07365eeb60d102d9a4d5f07d65fed5f3eb3f9b9b25c6ac698e0e5b9ee",
+          "source_sha256": "6873f0397142a2cf4779acc6311870739389d66a088a5d78504f5ec9b8dd22fb",
+          "sha256": "6873f0397142a2cf4779acc6311870739389d66a088a5d78504f5ec9b8dd22fb",
           "executable": false
         },
         "Menu.qml": {
           "source": "shell/plugins/menu/Menu.qml",
-          "source_sha256": "f76b25be69e80fbb139d29ca8e4bca8a98078f559d203750c3ced0f86f6d5f21",
-          "sha256": "72cb38a23ea37a146d5cae9998de1bf53c290a2de91023f1de94acbcdd24c8f4",
+          "source_sha256": "91904f29dc94ed226506883ea9430c9fc0ac9cfd4b0e0e4eb676f649675e5c0e",
+          "sha256": "cf0d88496ba4b3c107753ed42c5f1fa230ae0684e7011ce6918bae1ed4765f01",
           "executable": false,
           "patch": "patches/stark.menu/Menu.qml.patch"
         },
         "MenuModel.js": {
           "source": "shell/plugins/menu/MenuModel.js",
-          "source_sha256": "52178e52dddd6c553b4406c2a2a55122f3d55c632ef0075d923da84603e06caa",
-          "sha256": "52178e52dddd6c553b4406c2a2a55122f3d55c632ef0075d923da84603e06caa",
+          "source_sha256": "3d4b50ff39c2ee043ed483a000097dea9a06b938a5fc5b083186fa20b2578389",
+          "sha256": "3d4b50ff39c2ee043ed483a000097dea9a06b938a5fc5b083186fa20b2578389",
           "executable": false
         },
         "manifest.json": {
           "overlay": "overlays/stark.menu/manifest.json",
-          "sha256": "6c3c078f85ee348d256fbe789e80f11616eb55655a4e09463414720a80022fb6",
+          "sha256": "142b7643ad5e0623068bf56a6cb7f0f1d969047d987300afa23f0535c10c43eb",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "Menu.qml",
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "calendar": {
@@ -388,8 +394,8 @@
       "files": {
         "BarWidget.qml": {
           "source": "shell/plugins/panels/clock/BarWidget.qml",
-          "source_sha256": "e73f7a17f74ade40711dffa8262c1773b7bf74fd65a3047011317f588af9f3f6",
-          "sha256": "7019f16b4e02116e731a1623296332148cc87c585f5617b150ea0e3022c6b3e4",
+          "source_sha256": "2dad880fdad722508750f20fd36e19ca8111475b5e6c4cf41bbb740dff14aebf",
+          "sha256": "6c3cf4f38788f3b20de64700da0b6b00cdb3c3b34dd54303162f83c3b6899b65",
           "executable": false,
           "patch": "patches/stark.clock/BarWidget.qml.patch"
         },
@@ -401,26 +407,26 @@
         },
         "Panel.qml": {
           "source": "shell/plugins/panels/clock/Panel.qml",
-          "source_sha256": "9eed7b315a07c61aeb57aa9ed7ae27b126eea91ecc66af0b5f49ce792ef56b7c",
-          "sha256": "4d0a313c45b0c0ee194883cdb5595dc0a9018e20fcc4489e83d53fdfc3c08e25",
+          "source_sha256": "82f2f1ac8a6f5d7f05392b108f202c47fe4bdf83544ae86a1c48628bc23a694d",
+          "sha256": "58989f9a6dfe702dd6f2c13c14ec1d585fecf21a43610356834b3d6997e33c21",
           "executable": false,
           "patch": "patches/stark.clock/Panel.qml.patch"
         },
         "WallClock.qml": {
           "source": "shell/plugins/panels/clock/WallClock.qml",
-          "source_sha256": "369c0c5313a56b9963e6b1853ebf9294b666c3ec9aa9fa819f3becb024a5261d",
-          "sha256": "369c0c5313a56b9963e6b1853ebf9294b666c3ec9aa9fa819f3becb024a5261d",
+          "source_sha256": "483dc91e3dc5550d2e333cd36287aba8deb0b4a489528a6b60d9efefde478a87",
+          "sha256": "483dc91e3dc5550d2e333cd36287aba8deb0b4a489528a6b60d9efefde478a87",
           "executable": false
         },
         "manifest.json": {
           "overlay": "overlays/stark.clock/manifest.json",
-          "sha256": "459fff36c51ea4d8896d97e90196a7111175aed2f3d39013fa33fa6ad4ecfeff",
+          "sha256": "ef5da957b3ed28ca06cb49aec462650b2d984466d4f27dcf334962cbab4ca00e",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "BarWidget.qml",
@@ -428,7 +434,7 @@
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "audio": {
@@ -439,33 +445,33 @@
       "files": {
         "Model.js": {
           "source": "shell/plugins/panels/audio/Model.js",
-          "source_sha256": "cac32aa2c2a2449223f64bfd935be360b4f61eb8112d4f62dc21270447eaee1b",
-          "sha256": "cac32aa2c2a2449223f64bfd935be360b4f61eb8112d4f62dc21270447eaee1b",
+          "source_sha256": "0b182fc84d4c8bfdd59906f7c837c322980cec46a71ea73d360327dcae16ce60",
+          "sha256": "0b182fc84d4c8bfdd59906f7c837c322980cec46a71ea73d360327dcae16ce60",
           "executable": false
         },
         "Panel.qml": {
           "source": "shell/plugins/panels/audio/Panel.qml",
-          "source_sha256": "f75564d2a8be05a18d832be926747b298401748d6e976a0c39f9053456439d09",
-          "sha256": "558f59f673d49bb77ebb7f08995f41f897bb3f2b4da48b0900a1196386c025fe",
+          "source_sha256": "3bb0136816b7e5fde816995d7f283876aaac5fbe0ffae9036c71ea11d8b7d331",
+          "sha256": "45106e994cd57663087f3a331363a0062e682f77cf9dca8cf1e92fee989d7b56",
           "executable": false,
           "patch": "patches/stark.audio/Panel.qml.patch"
         },
         "manifest.json": {
           "overlay": "overlays/stark.audio/manifest.json",
-          "sha256": "715651b0ef1c39d194b79e3ca987a4c8292376b32a7cde8601415a558c0512cf",
+          "sha256": "8ab4589e5472566cdb4f3633940f59260f6d44340cd438a418eadc190fb17e24",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "Panel.qml",
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "network": {
@@ -476,33 +482,33 @@
       "files": {
         "Model.js": {
           "source": "shell/plugins/panels/network/Model.js",
-          "source_sha256": "1562b0752495f693ef8231148f5e6d99c375d120852e9c312a2b47067aa9a8fa",
-          "sha256": "1562b0752495f693ef8231148f5e6d99c375d120852e9c312a2b47067aa9a8fa",
+          "source_sha256": "cf7717f684fa3bc47e992cdf9ead228c9c066933cc8c7ad3015a15d36d20a4a3",
+          "sha256": "cf7717f684fa3bc47e992cdf9ead228c9c066933cc8c7ad3015a15d36d20a4a3",
           "executable": false
         },
         "Panel.qml": {
           "source": "shell/plugins/panels/network/Panel.qml",
-          "source_sha256": "8beba301a1d87db144543ad888226099c3dd1c2999f2a52106964b5851959adb",
-          "sha256": "9048037c898097a1376db9f9efec31183b8f1ac1690840fc4b63eeff1739afa9",
+          "source_sha256": "1956d6c14a2ced842dc71b6c057bf58503d922e7d2a414e58d3b0ddf1d316558",
+          "sha256": "a1a1dd906079d853d0d3ae763ee4f40498587ba7fb7c1798676135c8b5116c25",
           "executable": false,
           "patch": "patches/stark.network/Panel.qml.patch"
         },
         "manifest.json": {
           "overlay": "overlays/stark.network/manifest.json",
-          "sha256": "97b2d04cfb83cfe910752e1d3d314d3b69dbde53087d8e8a3ab6fef4d6a8ec2e",
+          "sha256": "1be6e69c0095991d779c921bac929155c715f447be1639e8ec0f1e9dba5bb654",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "Panel.qml",
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "bluetooth": {
@@ -513,20 +519,20 @@
       "files": {
         "Model.js": {
           "source": "shell/plugins/panels/bluetooth/Model.js",
-          "source_sha256": "b34f3259c6553f20ce37619d2f390cd3293303266f89f2a6df0b6810da384417",
-          "sha256": "b34f3259c6553f20ce37619d2f390cd3293303266f89f2a6df0b6810da384417",
+          "source_sha256": "e060a8ba053d91d00516b11e958441dfe6792c2e99cf43928c1e4cd303d5793f",
+          "sha256": "e060a8ba053d91d00516b11e958441dfe6792c2e99cf43928c1e4cd303d5793f",
           "executable": false
         },
         "Panel.qml": {
           "source": "shell/plugins/panels/bluetooth/Panel.qml",
-          "source_sha256": "1e03d3ae942f4fe095a57252d1f8253a4de269428bc5444b75ac30da84e1b269",
-          "sha256": "10a2aa5ca4182d2adbf8427db3deb5371d7081d63a32377e4068d5981d3ab486",
+          "source_sha256": "afe356faf03126e86d5792eab6fa648d0dc11d49c56574c0be3123ee4b9d85e5",
+          "sha256": "d65ca8aa24abeb41c3903705ca88cc40d90bff4efd3ad8379524571817eef1b9",
           "executable": false,
           "patch": "patches/stark.bluetooth/Panel.qml.patch"
         },
         "manifest.json": {
           "overlay": "overlays/stark.bluetooth/manifest.json",
-          "sha256": "b6704ea0dfd4683f55265c56630d9fd1ca9b333dbae2fd5f37c02facfa292110",
+          "sha256": "a913c71c86bf73bc99f9983b227d973076f68104eaacdeec5e3e2c50e02dc6bd",
           "executable": false
         },
         "events/qmldir": {
@@ -562,7 +568,7 @@
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "Panel.qml",
@@ -574,7 +580,7 @@
           "events/adapter_power.py"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "display": {
@@ -585,33 +591,33 @@
       "files": {
         "Model.js": {
           "source": "shell/plugins/panels/monitor/Model.js",
-          "source_sha256": "4374daa9cf57e7428dadfd7b0156ee8cef75b32a934ddd82b30dc4d0bf6d7c5c",
-          "sha256": "4374daa9cf57e7428dadfd7b0156ee8cef75b32a934ddd82b30dc4d0bf6d7c5c",
+          "source_sha256": "6f008f7580d597ba3dff75206f0f5f4d69d64dffcbc00cd75281387523942b94",
+          "sha256": "6f008f7580d597ba3dff75206f0f5f4d69d64dffcbc00cd75281387523942b94",
           "executable": false
         },
         "Panel.qml": {
           "source": "shell/plugins/panels/monitor/Panel.qml",
-          "source_sha256": "b405184f103f1e82200a1aebe984f2c654804009af27cad58d056368e948afca",
-          "sha256": "dbf086445011708a7853c6629681e62567135ed1696cb72dbc687d6aeaf875c5",
+          "source_sha256": "f7eb5f385b2f1fc98dd69330b561096421b4590fe80463108fdf4f3253d7da32",
+          "sha256": "f73ea16a9bec7650602c37062d413f30f835ca7c9a0c951bd5ca077f2e6d3360",
           "executable": false,
           "patch": "patches/stark.monitor/Panel.qml.patch"
         },
         "manifest.json": {
           "overlay": "overlays/stark.monitor/manifest.json",
-          "sha256": "121a742454fbcbe08aee1671dfb6ce201f7c77324f89e30023c207ed57e3a2d6",
+          "sha256": "c51bd775befd36e9cff4df44724fb0d832104eb4c61001d224c1c1fa108d76a4",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "Panel.qml",
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "battery": {
@@ -622,33 +628,33 @@
       "files": {
         "Model.js": {
           "source": "shell/plugins/panels/power/Model.js",
-          "source_sha256": "0a7f42b18dcdea6da54e02813f0fe9ff57e355f16e7a9caba1ba63913420ca43",
-          "sha256": "0a7f42b18dcdea6da54e02813f0fe9ff57e355f16e7a9caba1ba63913420ca43",
+          "source_sha256": "c1c3e89d22d33a728b29a66f3b5602356950db3fd449e2f43f5445dc3227ade0",
+          "sha256": "c1c3e89d22d33a728b29a66f3b5602356950db3fd449e2f43f5445dc3227ade0",
           "executable": false
         },
         "Panel.qml": {
           "source": "shell/plugins/panels/power/Panel.qml",
-          "source_sha256": "145cd9632d8caa3a9b390b27cb6e7382b2ccb83610ae4bda04a2755c52a75068",
-          "sha256": "ac5e89a0c3bb3994264d1f44a3d44f99634efef96877c70b73a91eaa869a0c86",
+          "source_sha256": "bae84e7cbfec3bdfcb43d7ef087ed6689717df6252f5a323c2c7ff3ff9d59bb1",
+          "sha256": "fb3d11f1c12ba79fcc58d3a6d295bca71838c51a764d86046775e423e8b54045",
           "executable": false,
           "patch": "patches/stark.power/Panel.qml.patch"
         },
         "manifest.json": {
           "overlay": "overlays/stark.power/manifest.json",
-          "sha256": "117a0ca9a34a99e7f1fda9cfca9e42758501c01187766dd2c2dfec98d6c24872",
+          "sha256": "c5b18a6d62270bf41ac73c1304dcfccc80e7a0ecbe9a978ff3e821e3a97d0dad",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "Panel.qml",
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "weather": {
@@ -666,26 +672,26 @@
         },
         "Model.js": {
           "source": "shell/plugins/panels/weather/Model.js",
-          "source_sha256": "3e7dee236b287a6b58fdb1ef9597a2e0bdbe014473795147e47ed97ff78ce579",
-          "sha256": "3e7dee236b287a6b58fdb1ef9597a2e0bdbe014473795147e47ed97ff78ce579",
+          "source_sha256": "38e56ac20e0233ef8b0c966401f1928954e30b4bf416b921d6190d804eac0f64",
+          "sha256": "38e56ac20e0233ef8b0c966401f1928954e30b4bf416b921d6190d804eac0f64",
           "executable": false
         },
         "Panel.qml": {
           "source": "shell/plugins/panels/weather/Panel.qml",
-          "source_sha256": "55dfe63d84b5421a5e3cad0f619bc3e0a5b3b495a972b44af0fe3a32269ed829",
-          "sha256": "647f1d58bd0f1debe7c8384a959d4502fcc1c41921e3080499764e2d53873d12",
+          "source_sha256": "652b016c40ff1abec5398fa3c4e1c6771b9e2d5e218789e61190f8909a39b705",
+          "sha256": "4230c3a8091aebcc38401edb0cb7df5098ffb675f4b779a5b223ac9a863de8b6",
           "executable": false,
           "patch": "patches/stark.weather/Panel.qml.patch"
         },
         "manifest.json": {
           "overlay": "overlays/stark.weather/manifest.json",
-          "sha256": "bd7931225cf0094f43aa6b2ac57646464ba96fda8cc8e10c832ae36c4aa31999",
+          "sha256": "82d48cf9694e1fbe782e9b0b0da9e07bf5d33feefaff45bd9054578a8d56f67c",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "BarWidget.qml",
@@ -693,7 +699,7 @@
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "world-clock": {
@@ -716,8 +722,8 @@
         },
         "Avatar.qml": {
           "source": "shell/plugins/panels/elsewhen/Avatar.qml",
-          "source_sha256": "13146573e02ef4ccc4147abd728611990a587ec3f5f09cce6ff0f8aba61d94bd",
-          "sha256": "13146573e02ef4ccc4147abd728611990a587ec3f5f09cce6ff0f8aba61d94bd",
+          "source_sha256": "f91261b2cffc2c8deb65210c28049a37c49a8e0dab33f707439783becba1738c",
+          "sha256": "f91261b2cffc2c8deb65210c28049a37c49a8e0dab33f707439783becba1738c",
           "executable": false
         },
         "CityMatches.qml": {
@@ -734,8 +740,8 @@
         },
         "CitySearch.qml": {
           "source": "shell/plugins/panels/elsewhen/CitySearch.qml",
-          "source_sha256": "651d2624c21f6e88b16d813990b206e6c7ad296bb059e363f2272e4e9db2aa2e",
-          "sha256": "651d2624c21f6e88b16d813990b206e6c7ad296bb059e363f2272e4e9db2aa2e",
+          "source_sha256": "5923df00be0d40400816f4dff951fdd4cd7e667b7e81aeec4bedaa279b15e270",
+          "sha256": "5923df00be0d40400816f4dff951fdd4cd7e667b7e81aeec4bedaa279b15e270",
           "executable": false
         },
         "DaylightStrip.qml": {
@@ -746,8 +752,8 @@
         },
         "Globe.qml": {
           "source": "shell/plugins/panels/elsewhen/Globe.qml",
-          "source_sha256": "1b11bee9a7778b2068f07880fabd3e16a6769a96569562155ab14915919bd942",
-          "sha256": "1b11bee9a7778b2068f07880fabd3e16a6769a96569562155ab14915919bd942",
+          "source_sha256": "297a35236e928aefb837b197e673b81a7268834368653019f4fb93863d7d2943",
+          "sha256": "297a35236e928aefb837b197e673b81a7268834368653019f4fb93863d7d2943",
           "executable": false
         },
         "GlobeFooter.qml": {
@@ -794,8 +800,8 @@
         },
         "Panel.qml": {
           "source": "shell/plugins/panels/elsewhen/Panel.qml",
-          "source_sha256": "2a357c056109ca074622292d5083b2a1d372097d428a5ed805e5dda786d21d01",
-          "sha256": "7959ac8d064df8458dfcf1d280b887b9f1fb355581830d291d7a8665e8dda523",
+          "source_sha256": "7f880865ecf2ffd0de5c7d167b2c09f5716b992affe27ff6e4fc223f9580a32e",
+          "sha256": "7978c6eb4c11e9e623bc310dc181a18532ff96d38a4e450f64bb1ea61e0182e4",
           "executable": false,
           "patch": "patches/stark.elsewhen/Panel.qml.patch"
         },
@@ -813,7 +819,7 @@
         },
         "manifest.json": {
           "overlay": "overlays/stark.elsewhen/manifest.json",
-          "sha256": "f49fe6d10199e9ca6d75ee18b88c9dae9da85148fad59ff9b4f74e5769fecbb0",
+          "sha256": "2e4b8d698ebc5a79ed9718602c6112d0a596c95f75ae04ffb44521e3d8b3bdf2",
           "executable": false
         },
         "world.json": {
@@ -825,14 +831,14 @@
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.1.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.1.0",
         "license": "MIT",
         "modified_files": [
           "Panel.qml",
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "agents": {
@@ -843,20 +849,20 @@
       "files": {
         "Agent.qml": {
           "source": "shell/plugins/agents/Agent.qml",
-          "source_sha256": "fc37dfb3363e3212becc999785969b31d2dedcb32df9b776dd0fa9bbbed30a83",
-          "sha256": "fc37dfb3363e3212becc999785969b31d2dedcb32df9b776dd0fa9bbbed30a83",
+          "source_sha256": "2b223cfbc2e31f8cf4412f64e9411bdccabca5d864fb236d360f57466127c4af",
+          "sha256": "2b223cfbc2e31f8cf4412f64e9411bdccabca5d864fb236d360f57466127c4af",
           "executable": false
         },
         "Main.qml": {
           "source": "shell/plugins/agents/Main.qml",
-          "source_sha256": "5811977c29f2068f7941fc722441823eceef9f8995b3448da5d7bcb763749c32",
-          "sha256": "5811977c29f2068f7941fc722441823eceef9f8995b3448da5d7bcb763749c32",
+          "source_sha256": "58f46772f297847bdb7167dca8edc91808d4a8ed9892dceeae73bb6329dd3bb4",
+          "sha256": "58f46772f297847bdb7167dca8edc91808d4a8ed9892dceeae73bb6329dd3bb4",
           "executable": false
         },
         "Panel.qml": {
           "source": "shell/plugins/agents/Panel.qml",
-          "source_sha256": "9e23f39a47f416fae9df00f8451c17d198d24026d107bd0fed20ec95fa7b4b94",
-          "sha256": "eba6ec6231d272aa127f31af468f2eb2bab0dfde9e11a70f50f936c684c07a29",
+          "source_sha256": "179bfe8035ebb5863a9ce663b7bf58dd4f27db0479e32fb0ffcbc49b7f141f4b",
+          "sha256": "06a41c2409b9395e90ff33e237aa34cb5b9644bc0565159faac62fa9c82470d6",
           "executable": false,
           "patch": "patches/stark.agents/Panel.qml.patch"
         },
@@ -892,14 +898,14 @@
         },
         "assets/copilot-light.svg": {
           "source": "shell/plugins/agents/assets/copilot-light.svg",
-          "source_sha256": "222632f8fcca10026089e4a48d2ecde6ace417a69e74d5fd82e29f211901287a",
-          "sha256": "222632f8fcca10026089e4a48d2ecde6ace417a69e74d5fd82e29f211901287a",
+          "source_sha256": "f813cbe900f95cee1e03bf2cdb0b0e96c9083ee5788606007f175473517a28a8",
+          "sha256": "f813cbe900f95cee1e03bf2cdb0b0e96c9083ee5788606007f175473517a28a8",
           "executable": false
         },
         "assets/copilot.svg": {
           "source": "shell/plugins/agents/assets/copilot.svg",
-          "source_sha256": "82956c462c6ad156b3a0107f7f3d981caa7a322bcc13953dc6354925a49f7360",
-          "sha256": "82956c462c6ad156b3a0107f7f3d981caa7a322bcc13953dc6354925a49f7360",
+          "source_sha256": "d3494dff518520378908cc1452a81782ea0393e8c7d5e27cfc45797f10af4c19",
+          "sha256": "d3494dff518520378908cc1452a81782ea0393e8c7d5e27cfc45797f10af4c19",
           "executable": false
         },
         "assets/cursor-light.svg": {
@@ -916,8 +922,8 @@
         },
         "assets/deepseek.svg": {
           "source": "shell/plugins/agents/assets/deepseek.svg",
-          "source_sha256": "011b1b880be41835a87c0e660c69e4b72464d6376926d0391a16ac9b0660917f",
-          "sha256": "011b1b880be41835a87c0e660c69e4b72464d6376926d0391a16ac9b0660917f",
+          "source_sha256": "935383fab0a2ebf690c64ab5d03693d06253af2f7cecd59c7587678e476d6a07",
+          "sha256": "935383fab0a2ebf690c64ab5d03693d06253af2f7cecd59c7587678e476d6a07",
           "executable": false
         },
         "assets/devin-light.svg": {
@@ -1090,26 +1096,104 @@
         },
         "collectors.py": {
           "source": "shell/plugins/agents/collectors.py",
-          "source_sha256": "6d46504c8cd4210f46c98e1288f1d5addbeaca63b52d7b43ec2e53db210bd9bf",
-          "sha256": "6d46504c8cd4210f46c98e1288f1d5addbeaca63b52d7b43ec2e53db210bd9bf",
+          "source_sha256": "b8d67284bf1cc042bbbc7a1043a8d7af34da71994740035061644daadd40dfa6",
+          "sha256": "b8d67284bf1cc042bbbc7a1043a8d7af34da71994740035061644daadd40dfa6",
           "executable": false
         },
         "manifest.json": {
           "overlay": "overlays/stark.agents/manifest.json",
-          "sha256": "cb55f72cf083ae1dd65a19cee8e9b266953916ce61ff9a9826f2376891fe447b",
+          "sha256": "a00a0def38e4c291ffba50432e28a482e68fb00f7eebd71bb8f3eae4e8e19d53",
+          "executable": false
+        },
+        "assets/ace-step-light.svg": {
+          "source": "shell/plugins/agents/assets/ace-step-light.svg",
+          "source_sha256": "303e80a13a2a4522169aa77b89e0aaef5cd1d753eaddfa9ba2fc09e94066f517",
+          "sha256": "303e80a13a2a4522169aa77b89e0aaef5cd1d753eaddfa9ba2fc09e94066f517",
+          "executable": false
+        },
+        "assets/ace-step.svg": {
+          "source": "shell/plugins/agents/assets/ace-step.svg",
+          "source_sha256": "71bf9d145df52db4164238fccec19d6d0ce59a255368744c48ebb240663e7aa0",
+          "sha256": "71bf9d145df52db4164238fccec19d6d0ce59a255368744c48ebb240663e7aa0",
+          "executable": false
+        },
+        "assets/alibaba.svg": {
+          "source": "shell/plugins/agents/assets/alibaba.svg",
+          "source_sha256": "48ee796c5b1da5f5f11dbd70c5c64a3f7efcb9eeb9022ae687d81fc813e942ee",
+          "sha256": "48ee796c5b1da5f5f11dbd70c5c64a3f7efcb9eeb9022ae687d81fc813e942ee",
+          "executable": false
+        },
+        "assets/bfl-light.svg": {
+          "source": "shell/plugins/agents/assets/bfl-light.svg",
+          "source_sha256": "66d646081a26cb14b04d84c31b793c5c2354d479c8dbf7d66f91a11c37913fbd",
+          "sha256": "66d646081a26cb14b04d84c31b793c5c2354d479c8dbf7d66f91a11c37913fbd",
+          "executable": false
+        },
+        "assets/bfl.svg": {
+          "source": "shell/plugins/agents/assets/bfl.svg",
+          "source_sha256": "404c63b9e6ba5be87e525d82aa1482f05f606c3c7f26bab27003f7d6af1d3179",
+          "sha256": "404c63b9e6ba5be87e525d82aa1482f05f606c3c7f26bab27003f7d6af1d3179",
+          "executable": false
+        },
+        "assets/local-light.svg": {
+          "source": "shell/plugins/agents/assets/local-light.svg",
+          "source_sha256": "fe941d33c3ea5402abc369abe34c15e0b3b11a9f0510825dfddd28cbdbacb2aa",
+          "sha256": "fe941d33c3ea5402abc369abe34c15e0b3b11a9f0510825dfddd28cbdbacb2aa",
+          "executable": false
+        },
+        "assets/local.svg": {
+          "source": "shell/plugins/agents/assets/local.svg",
+          "source_sha256": "c256a6d8db56d9adb48d7e28203597edb3d142412e2e08e4849d6203ef24608a",
+          "sha256": "c256a6d8db56d9adb48d7e28203597edb3d142412e2e08e4849d6203ef24608a",
+          "executable": false
+        },
+        "assets/nvidia.svg": {
+          "source": "shell/plugins/agents/assets/nvidia.svg",
+          "source_sha256": "3ec713d5e28ba323ba4e0bf3c8ae61871d5a2dad1f431c9e5e2e8d4aac4bb4fa",
+          "sha256": "3ec713d5e28ba323ba4e0bf3c8ae61871d5a2dad1f431c9e5e2e8d4aac4bb4fa",
+          "executable": false
+        },
+        "assets/stability.svg": {
+          "source": "shell/plugins/agents/assets/stability.svg",
+          "source_sha256": "a0a3dada990f3ad39a7e1d458fae9e21726ee2ac316d479e25d1213266ea7f85",
+          "sha256": "a0a3dada990f3ad39a7e1d458fae9e21726ee2ac316d479e25d1213266ea7f85",
+          "executable": false
+        },
+        "assets/tencent.svg": {
+          "source": "shell/plugins/agents/assets/tencent.svg",
+          "source_sha256": "fffc801106e5986181237a972c51b3d115c8a9fe54d3709a25aeae0b4c62e08d",
+          "sha256": "fffc801106e5986181237a972c51b3d115c8a9fe54d3709a25aeae0b4c62e08d",
+          "executable": false
+        },
+        "assets/thinkingmachines-light.svg": {
+          "source": "shell/plugins/agents/assets/thinkingmachines-light.svg",
+          "source_sha256": "723fcb621ca8788a27d96998feb8ffa3a8954dbd35e41566f78327b44f0add5b",
+          "sha256": "723fcb621ca8788a27d96998feb8ffa3a8954dbd35e41566f78327b44f0add5b",
+          "executable": false
+        },
+        "assets/thinkingmachines.svg": {
+          "source": "shell/plugins/agents/assets/thinkingmachines.svg",
+          "source_sha256": "a855549704280ddaaf00709a2471ecfcedafd55d1a38987fbd51cbb6d3981b70",
+          "sha256": "a855549704280ddaaf00709a2471ecfcedafd55d1a38987fbd51cbb6d3981b70",
+          "executable": false
+        },
+        "TailscaleIcon.qml": {
+          "overlay": "overlays/stark.agents/TailscaleIcon.qml",
+          "sha256": "05142bf1863a671c3b6b39f4a2455d556e2a75b4a373aa1a559c36c918aa8329",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "Panel.qml",
-          "manifest.json"
+          "manifest.json",
+          "TailscaleIcon.qml"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "wifiqr": {
@@ -1126,27 +1210,27 @@
         },
         "Panel.qml": {
           "source": "shell/plugins/panels/wifiqr/Panel.qml",
-          "source_sha256": "92da41453df61c4aff27119a15959743ddcc54fe87718c5c086320de97424f7b",
-          "sha256": "17f63f730051e8a0f26d8b7eff1fe688664727f7ca8cb5cb8644af15aebf3e2e",
+          "source_sha256": "0737c54f7fa5cc667df7df3c59834e87cedb6512d3dc12d701860f79faed5a8c",
+          "sha256": "4aadad534e64b8fbdbf32a5ca4a08c1dd346c5944ba41a62147d44776ad79907",
           "executable": false,
           "patch": "patches/stark.wifiqr/Panel.qml.patch"
         },
         "manifest.json": {
           "overlay": "overlays/stark.wifiqr/manifest.json",
-          "sha256": "82c4a40e817dbdded9105a6a17fe4cb0438aefddbdb6cc4ef145b1bffa7b8082",
+          "sha256": "ea9c8a6fee1f5024a1437a8f724c9215dfd10700a3a58576adb7ccd7e98058a2",
           "executable": false
         }
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy package 4.5.0-3; plugin 1.0.0",
+        "release": "Omarchy package 4.6.1-1; plugin 1.0.0",
         "license": "MIT",
         "modified_files": [
           "Panel.qml",
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "system-monitor": {
@@ -1205,7 +1289,7 @@
           "manifest.json"
         ],
         "purpose": "Theme-aware expanding island and shared native panel hosting",
-        "constraints": "Omarchy 4.5.x interfaces; exact per-file source hashes enforced"
+        "constraints": "Omarchy 4.6.x interfaces; exact per-file source hashes enforced"
       }
     },
     "notifications": {
@@ -1222,26 +1306,26 @@
         },
         "Delivery.js": {
           "source": "shell/plugins/notifications/Delivery.js",
-          "source_sha256": "f4f266e7bcf603ab9f34b276cfc1bf3a6eace6c0489189f09f21cc6d3cf43e5c",
-          "sha256": "f4f266e7bcf603ab9f34b276cfc1bf3a6eace6c0489189f09f21cc6d3cf43e5c",
+          "source_sha256": "25b94778ef2d3a46132dc05a1476726cbcef471cdcc44e9cbef8b38e4cf94158",
+          "sha256": "25b94778ef2d3a46132dc05a1476726cbcef471cdcc44e9cbef8b38e4cf94158",
           "executable": false
         },
         "Detect.js": {
           "source": "shell/plugins/notifications/Detect.js",
-          "source_sha256": "42343e92c35c34b9421eb0d641b218188aff4512b0f1aa02439bdc09e3f419c6",
-          "sha256": "42343e92c35c34b9421eb0d641b218188aff4512b0f1aa02439bdc09e3f419c6",
+          "source_sha256": "5a1a8deff025aac1de2a7efca6c2ed1ff774f2c9f13abc6b194fea759fe3868c",
+          "sha256": "5a1a8deff025aac1de2a7efca6c2ed1ff774f2c9f13abc6b194fea759fe3868c",
           "executable": false
         },
         "Icons.js": {
           "source": "shell/plugins/notifications/Icons.js",
-          "source_sha256": "84c2313a69abf2a9a19339bf0f79f223bcd31b6427e88425c34f8e009c9b7277",
-          "sha256": "84c2313a69abf2a9a19339bf0f79f223bcd31b6427e88425c34f8e009c9b7277",
+          "source_sha256": "4ab1f9a82b831c6d101cb0361d9447e8e85a1f8a3ecbdcd7a4d4c227d82fcc38",
+          "sha256": "4ab1f9a82b831c6d101cb0361d9447e8e85a1f8a3ecbdcd7a4d4c227d82fcc38",
           "executable": false
         },
         "Layout.js": {
           "source": "shell/plugins/notifications/Layout.js",
-          "source_sha256": "1e2d8090f8c02025f1a0ef087cb063b32bff9668aa03d6434f984b818bffa939",
-          "sha256": "1e2d8090f8c02025f1a0ef087cb063b32bff9668aa03d6434f984b818bffa939",
+          "source_sha256": "117d4b1a9b7d486ae83af0373bdc08b873adef4146e3b171816186c4c3748138",
+          "sha256": "117d4b1a9b7d486ae83af0373bdc08b873adef4146e3b171816186c4c3748138",
           "executable": false
         },
         "Markup.js": {
@@ -1258,27 +1342,27 @@
         },
         "Service.qml": {
           "source": "shell/plugins/notifications/Service.qml",
-          "source_sha256": "35a5dfcad2687af5201bf9ec52faadad9b4a5000fb74e43756ed02299385c6b6",
-          "sha256": "32d0fca1a17475288b78826a16c5d7d06c41c455e314d9e906cf9e359c94aa2b",
+          "source_sha256": "cd1ff1aa00111936d233daf84bbd6ab6a388d4b80d14a2d04c0e7c6dc3088349",
+          "sha256": "b6498118439b7ef9b75f35a2497f9b4a83d3ead9303b6c8cb87716b784c50d91",
           "executable": false,
           "patch": "patches/stark.notifications/Service.qml.patch"
         },
         "Store.js": {
           "source": "shell/plugins/notifications/Store.js",
-          "source_sha256": "187240713ae27ee52f23d7b5516fb194456da9040845dc58c8a0434030c931a8",
-          "sha256": "187240713ae27ee52f23d7b5516fb194456da9040845dc58c8a0434030c931a8",
+          "source_sha256": "5bcf36c458c54884cc1c1fedbee1b297c2731b5bc98300af64d96faea60732d5",
+          "sha256": "5bcf36c458c54884cc1c1fedbee1b297c2731b5bc98300af64d96faea60732d5",
           "executable": false
         },
         "Toast.qml": {
           "source": "shell/plugins/notifications/Toast.qml",
-          "source_sha256": "abd059d05d46dc81e9d0247c647a521681ead91da03e2b9e6ee3c6bfbee3ad30",
-          "sha256": "55b0f762024dd37128c527d59d5b5c18dddbc0effe1bfe89b7b9bf0e3b02ba5f",
+          "source_sha256": "5b1c66ad4aaeb7fafcc5291d4742056f5164488d3cbc09845adf1149f4b44b84",
+          "sha256": "a7ab2997ec09f0e004919f451dd47526b439ad2b7458358d536f862d04b7e9db",
           "executable": false,
           "patch": "patches/stark.notifications/Toast.qml.patch"
         },
         "manifest.json": {
           "overlay": "overlays/stark.notifications/manifest.json",
-          "sha256": "a944387041c13105e1dd4f06ee34b9e40616fbadf897712ae6ac6ca26d60671c",
+          "sha256": "6143e131f6a5b92bbe66bb597cc9c7c24aa91fda3ec0d375e94ebbd4722e01e4",
           "executable": false
         },
         "UPSTREAM-MIT.txt": {
@@ -1288,7 +1372,7 @@
         },
         "IslandDetails.qml": {
           "overlay": "overlays/stark.notifications/IslandDetails.qml",
-          "sha256": "e7c7d8c1624ea9d5f71127261589c00419781a65652877e1ae8b2e117744eda8",
+          "sha256": "40259e7424311b5558f203dd98a072c1d1d74fc3bc622d9b970b9a344949f130",
           "executable": false
         },
         "WifiNotices.qml": {
@@ -1299,7 +1383,7 @@
       },
       "upstream": {
         "repository": "https://github.com/omacom/omarchy",
-        "release": "Omarchy 4.5.0-3; notifications 2.0.0",
+        "release": "Omarchy package 4.6.1-1; notifications 2.0.0",
         "license": "MIT",
         "modified_files": [
           "Service.qml",

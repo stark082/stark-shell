@@ -31,9 +31,9 @@ prototype control center is not shipped. The existing Omarchy dock remains nativ
 
 ## Requirements
 
-Initial compatibility target: **Omarchy 4.5.x, Omarchy's Quickshell 0.3.2, Hyprland
-0.56.x**, Python 3.10+, Bash, jq, patch and a running Omarchy shell. Integrated
-clones additionally require exact matching source hashes from package **4.5.0-3**.
+Current compatibility target: **Omarchy 4.6.x, Omarchy's Quickshell 0.3.2, Hyprland
+0.57.x**, Python 3.10+, Bash, jq, patch and a running Omarchy shell. Integrated
+clones additionally require exact matching source hashes from package **4.6.1-1**.
 CAVA is optional. Only explicitly approved missing prerequisite installation uses
 `omarchy pkg add`; Stark itself always runs as your normal desktop user.
 
@@ -68,8 +68,9 @@ Preview the same selection first:
 Standard explicitly replaces the bar with the existing expanding island while
 preserving widget settings and shortcuts. Minimal adds just the visualizer to the
 native bar; **the visualizer hides when media is paused or no player is detected**.
-Complete installs all 14 supported components; island/panel profiles are still
-experimental until graphical acceptance. Custom example:
+Complete installs all 14 standard components; the notifications plugin is an
+explicit opt-in. Island/panel profiles are still experimental until graphical
+acceptance. Custom example:
 
 ```bash
 ./install.sh --mode custom --components island,launcher,calendar,visualizer --fonts

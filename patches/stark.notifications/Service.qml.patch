@@ -1,14 +1,14 @@
 --- Service.qml
 +++ Service.qml
-@@ -13,6 +13,7 @@
+@@ -12,6 +12,7 @@
+ import Quickshell.Services.Notifications
  import qs.Commons
- import qs.Commons as Commons
  
 +import "../stark.bar/menu-bridge" as Island
  import "Store.js" as Store
  import "Security.js" as Security
  import "Layout.js" as Layout
-@@ -25,6 +26,18 @@
+@@ -23,6 +24,18 @@
  
    // Injected by omarchy-shell (the first-party service loader).
    property var shell: null
@@ -27,7 +27,7 @@
  
    // ------------------------------------------------------------- displays
    //
-@@ -91,7 +104,7 @@
+@@ -92,7 +105,7 @@
      for (var i = 0; i < list.length; i++) {
        var s = list[i]
        out.push({ display: s.modelData ? String(s.modelData.name) : "", mapped: s.visible === true,
@@ -36,7 +36,7 @@
      }
      return out
    }
-@@ -303,6 +316,7 @@
+@@ -324,6 +337,7 @@
    function startKeyboard(key) {
      var order = keyboardOrder()
      if (!order.length) return false
@@ -44,7 +44,7 @@
      keyboardMode = true
      keyboardRejected = ({})
      selectCard(order.indexOf(key) >= 0 ? key : order[0])
-@@ -344,7 +358,8 @@
+@@ -365,7 +379,8 @@
      for (var s = 0; s < Quickshell.screens.length; s++)
        if (String(Quickshell.screens[s].name) === targetDisplayName) screen = Quickshell.screens[s]
      if (!screen) return true
@@ -54,7 +54,7 @@
      return place.y + (place.height || Style.space(58)) <= room
    }
  
-@@ -1368,6 +1383,7 @@
+@@ -1490,6 +1505,7 @@
    readonly property int replayCount: 6
  
    function replayHistory() {
@@ -62,7 +62,7 @@
      var rows = currentHistory().slice(0, replayCount)
      // Replaying nothing at all looks like a dead keybinding, so say so.
      if (rows.length === 0) showPlaceholder(I18n.t("notifications.noneRecent"))
-@@ -1481,7 +1497,8 @@
+@@ -1597,7 +1613,8 @@
  
      // What the daemon thinks is true, for scripts to check.
      function probe(): string {
@@ -72,10 +72,10 @@
          doNotDisturb: service.doNotDisturb, expanded: service.expanded,
          keyboardMode: service.keyboardMode, keyboardKey: service.keyboardKey,
          displays: service.displayNames, focusedDisplay: service.focusedDisplayName,
-@@ -1514,15 +1531,17 @@
- 
-       WlrLayershell.namespace: "omarchy-notifications"
-       WlrLayershell.layer: WlrLayer.Overlay
+@@ -1634,15 +1651,17 @@
+       // Below the boot cover, which is also an overlay, until it has gone.
+       WlrLayershell.layer: service.shell && service.shell.bootIntro && service.shell.bootIntro.startupPending
+         ? WlrLayer.Top : WlrLayer.Overlay
 -      readonly property bool takesKeyboard: service.keyboardMode && service.targetDisplayName === String(modelData.name)
 +      readonly property bool takesKeyboard: service.keyboardMode && service.targetDisplayName === String(modelData.name) && (!service.islandHost || service.presentingInIsland)
        WlrLayershell.keyboardFocus: takesKeyboard ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
@@ -92,7 +92,7 @@
  
        Item {
          focus: surface.takesKeyboard
-@@ -1533,7 +1552,7 @@
+@@ -1653,7 +1672,7 @@
  
        Item {
          id: clipper
@@ -101,36 +101,49 @@
          anchors.right: parent.right
          anchors.top: parent.top
          anchors.topMargin: surface.margins.top
-@@ -1543,10 +1562,12 @@
+@@ -1663,11 +1682,13 @@
          height: deck.y + deck.height + motionInset
          clip: true
  
 -        Item {
 +        IslandDetails {
            id: deck
--          x: clipper.motionInset
--          width: service.notificationWidth
+-          anchors.right: parent.right
+-          anchors.rightMargin: surface.margins.right
+-          width: service.layout.width
 +          host: surface.showingNotifications ? service.islandHost : null
 +          fallback: clipper
 +          fallbackInset: clipper.motionInset
-+          width: inIsland ? Math.min(service.notificationWidth, Math.max(1, host.width - 48)) : service.notificationWidth
++          fallbackRightMargin: surface.margins.right
++          width: inIsland ? Math.min(service.notificationWidth, Math.max(1, host.width - 48)) : service.layout.width
            height: service.deckHeight
  
            // One hover region over the whole deck, so crossing between cards does
-@@ -1624,6 +1645,7 @@
-             Toast {
+@@ -1750,12 +1771,16 @@
+               id: toastCard
                required property var model
                row: model
 +              embedded: deck.inIsland
                scene: service
-               cardWidth: deck.width
+               // Positioned explicitly rather than anchored right: Toast mirrors
+               // its own subtree in RTL locales, which would flip anchors.right.
+               x: deck.width - width
+-              baseWidth: service.notificationWidth
+-              maxWidth: surface.maxCardWidth
++              // Inside the notch the card matches the island's width; floating
++              // decks use upstream's hugging widths within the card cap.
++              baseWidth: deck.inIsland ? deck.width : service.notificationWidth
++              minWidth: deck.inIsland ? deck.width : Style.space(160)
++              maxWidth: deck.inIsland ? deck.width : surface.maxCardWidth
                place: service.placements[model.key]
-@@ -1644,7 +1666,7 @@
+                      || ({ y: 0, scale: 1, opacity: 0, z: 1, front: false, hidden: true })
+               hovered: service.keyboardMode ? service.keyboardKey === model.key : service.hoverKey === model.key
+@@ -1774,7 +1799,7 @@
                          && service.openDeck === Layout.groupKeyFor(model)
                // Hover opens the body only when there is nothing else to open.
                sole: toasts.count === 1
 -              paused: service.expanded
 +              paused: !surface.showingNotifications || service.expanded || (deck.inIsland && !service.presentingInIsland)
  
+               drawnWidth: service.at(model.key, "width") || targetWidth
                drawnHeight: service.at(model.key, "height")
-               // A hidden output collapses child visibility; its measurements

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.notifications",
   "name": "Stark Notification Island",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": "Omarchy",
   "description": "Notification daemon: grouped stacks, inline actions, Do Not Disturb, and history",
   "kinds": [

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.bar",
   "name": "Stark Island",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "author": "Stark Shell contributors; Omarchy",
   "description": "Status bar with widgets",
   "kinds": [

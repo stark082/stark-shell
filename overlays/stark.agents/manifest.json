@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.agents",
   "name": "Stark Agents",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Stark Shell contributors; Omarchy",
   "license": "MIT",
   "description": "Usage, limits, pace, and prepaid balances for every AI agent and provider in a native Omarchy bar panel.",

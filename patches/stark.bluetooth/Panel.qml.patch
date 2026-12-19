@@ -1,6 +1,6 @@
 --- Panel.qml
 +++ Panel.qml
-@@ -8,9 +8,41 @@
+@@ -7,9 +7,41 @@
  import qs.Commons
  import qs.Commons as Commons
  import "Model.js" as Model
@@ -42,7 +42,7 @@
    moduleName: "omarchy.bluetooth"
    ipcTarget: "omarchy.bluetooth"
    // manageIpc: false so this panel can own the single IpcHandler the target
-@@ -23,6 +55,10 @@
+@@ -22,6 +54,10 @@
    property var pendingActions: ({})
  
    readonly property var adapter: Bluetooth.defaultAdapter
@@ -53,7 +53,7 @@
  
    // True while this instance owes BlueZ a StopDiscovery: set when it starts
    // discovery (or opens onto a session already running) and cleared once
-@@ -58,7 +94,7 @@
+@@ -57,7 +93,7 @@
  
    readonly property string icon: {
      if (!adapter) return ""
@@ -62,7 +62,7 @@
      if (connectedDevices.length > 0) return "󰂱"
      return "󰂯"
    }
-@@ -74,10 +110,10 @@
+@@ -73,10 +109,10 @@
      Commons.I18n.t("bluetooth.phrase7"),
      Commons.I18n.t("bluetooth.phrase8")
    ]
@@ -84,25 +84,16 @@
  
    readonly property color hoverFill: bar
      ? Style.hoverFillFor(bar.foreground, Commons.Color.accent)
-@@ -407,6 +443,7 @@
-   }
- 
-   onOpenedChanged: {
-+    {
-     if (opened) {
-       // Adopt a discovery session that is already running — a popout handoff
-       // from another monitor, or one leaked by an instance that could not
-@@ -420,6 +457,9 @@
+@@ -436,6 +472,8 @@
+       selectCursor(visibleSections[0] || "header", 0, false)
        cursorActive = false
      }
-   }
 +    if (root.opened && root.embedded) root.syncEmbedded()
 +    else if (!root.opened && Integration.Bridge.host) Integration.Bridge.host.extraClosed(root)
-+  }
+   }
  
    // Another per-monitor instance of this widget whose panel is open, if any.
-   // All instances share the default adapter, and switching the popout to a
-@@ -510,7 +550,7 @@
+@@ -496,7 +534,7 @@
      interval: 1000
      repeat: true
      triggeredOnStart: true
@@ -111,25 +102,21 @@
      onTriggered: {
        root.owesDiscoveryStop = true
        root.adapter.discovering = true
-@@ -625,7 +665,7 @@
-     }
-   }
- 
--  // Not adapter.enabled: that writes BlueZ's Powered, which nothing persists, so
-+  // Not root.adapterPowered: that writes BlueZ's Powered, which nothing persists, so
-   // the adapter came back on at the next boot. omarchy-bluetooth-power moves the
-   // rfkill soft block instead, which systemd-rfkill restores across reboots.
-   // Powered still follows the block, so the switch and icon read it as before.
-@@ -635,7 +675,7 @@
-   // would re-read the old state and undo the first.
+@@ -619,10 +657,11 @@
+   //
+   // Asking for a direction rather than a toggle: the helper runs detached and the
+   // switch only moves once BlueZ catches up, so a second click inside that window
+-  // would re-read the old state and undo the first.
++  // would re-read the old state and undo the first. The direction follows
++  // root.adapterPowered so it matches the state shown by the switch and icon.
    function toggleBluetooth() {
      if (!adapter) return
--    Quickshell.execDetached(["omarchy-bluetooth-power", adapter.enabled ? "off" : "on"])
-+    Quickshell.execDetached(["omarchy-bluetooth-power", root.adapterPowered ? "off" : "on"])
+-    Quickshell.execDetached(["omarchy-bluetooth", adapter.enabled ? "off" : "on"])
++    Quickshell.execDetached(["omarchy-bluetooth", root.adapterPowered ? "off" : "on"])
    }
  
    ShellIpc {
-@@ -647,6 +687,7 @@
+@@ -634,6 +673,7 @@
      function hide() { root.close() }
      function toggle() { root.toggle() }
      function toggleBluetooth() { root.toggleBluetooth() }
@@ -137,7 +124,7 @@
    }
  
    BarIconButton {
-@@ -665,8 +706,9 @@
+@@ -652,8 +692,9 @@
      anchorItem: button
      owner: root
      bar: root.bar
@@ -148,7 +135,7 @@
      contentWidth: panel.fittedContentWidth(Style.space(380))
      contentHeight: panel.fittedContentHeight(panel.loadedContentHeight)
  
-@@ -708,7 +750,7 @@
+@@ -700,7 +741,7 @@
              color: root.bar.foreground
              font.family: root.bar.fontFamily
              font.pixelSize: Style.font.display
@@ -157,7 +144,7 @@
            }
  
            // Compact on/off switch on the trailing edge of the hero, and the
-@@ -716,7 +758,7 @@
+@@ -708,7 +749,7 @@
            ToggleSwitch {
              id: powerSwitch
              visible: !!root.adapter
@@ -166,7 +153,7 @@
              hasCursor: root.headerHasCursor
              foreground: root.bar.foreground
              anchors.right: parent.right
-@@ -872,7 +914,7 @@
+@@ -882,7 +923,7 @@
            textFormat: Text.PlainText
            visible: root.connectedDevices.length === 0 && root.scrollRows.length === 0
            text: !root.adapter ? Commons.I18n.t("bluetooth.noBluetoothAdapter")

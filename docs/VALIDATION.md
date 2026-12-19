@@ -1,9 +1,26 @@
 # Validation evidence
 
-Recorded on 2026-11-17. These results distinguish static/package checks from
-actual graphical runtime acceptance.
+These results distinguish static/package checks from actual graphical runtime
+acceptance.
 
-## Completed
+## Omarchy 4.6.1 merge — 2026-12-19
+
+| Check | Result |
+| --- | --- |
+| JSON/package consistency | 22 JSON documents, 15 plugin blueprints, source/output references, overlay hashes and font hashes checked |
+| Upstream inventory checks | All 15 components matched installed `/usr/share/omarchy` and extracted Omarchy 4.6.1-1 package sources |
+| Isolated lifecycle and bootstrap tests | 88 Python unittest cases passed using temporary HOME/state paths and mocked native commands |
+| Media focus regressions | 6 cases passed using Node.js |
+| Bluetooth event regressions | 16 cases passed using Node.js |
+| Bash syntax | Entry, test and post-update hook scripts passed `bash -n` |
+| ShellCheck | Not installed in this local environment; CI still requires it |
+| Lua/Python syntax | Optional animation module passed `luac -p`; 17 Python tool/test files compiled |
+| Native Omarchy validator | All 15 materialized plugins (14 standard plus opt-in notifications) passed `omarchy plugin validate` through `stark_manager.py build` |
+| QML syntax | Qt's `qmlformat` parser accepted all 61 materialized QML files without editing them |
+
+## Historical validation — 2026-11-17
+
+### Completed
 
 | Check | Result |
 | --- | --- |
@@ -48,7 +65,7 @@ manifest validation do not prove service behavior or graphical runtime correctne
 
 ## Clean-account acceptance checklist
 
-1. Snapshot a disposable Omarchy 4.5.0-3 VM or use a separate test account.
+1. Snapshot a disposable Omarchy 4.6.1-1 VM or use a separate test account.
 2. Verify default keybindings and baseline clipboard/reminders before installation.
 3. Preview and install only `visualizer`; confirm the native bar, tray, service
    widgets and existing layout/settings remain operational.

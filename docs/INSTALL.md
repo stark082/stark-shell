@@ -2,8 +2,8 @@
 
 ## Before starting
 
-This release targets Omarchy Quattro **4.5.x**, Quickshell **0.3.2**, and Hyprland
-**0.56.x**. It was built against Omarchy package **4.5.0-3**. These are deliberately
+This release targets Omarchy Quattro **4.6.x**, Quickshell **0.3.2**, and Hyprland
+**0.57.x**. It was built against Omarchy package **4.6.1-1**. These are deliberately
 narrow bounds: a different Omarchy source file must be reviewed rather than patched
 blindly. `omarchy version` is authoritative; an old packaged `version` text file
 is not used as the detector.
@@ -56,7 +56,7 @@ are explicitly unverified. Use this local checkout while integration is tested.
 | --- | --- |
 | minimal | Visualizer only; native bar remains |
 | standard | Island, launcher, calendar, visualizer |
-| complete | All components in the manifest lock (currently 14) |
+| complete | All standard components in the manifest lock (currently 14; notifications is opt-in) |
 | custom | Explicit `--components` list, plus dependencies |
 
 Island/panel modes remain experimental, not certified stable. Fonts and animation
@@ -83,10 +83,11 @@ font automatically when the island is selected.
 | `agents` | `stark.agents` | Island; native agent integration |
 | `wifiqr` | `stark.wifiqr` | Island; standalone Wi-Fi QR panel |
 | `system-monitor` | `stark.system-monitor` | Island; optional third-party system dashboard |
+| `notifications` | `stark.notifications` | Island; opt-in desktop notification service ownership |
 
 Dependencies are added automatically and displayed during preview. Selecting any
-integrated panel therefore opts into the island. Use `--mode complete` for all supported components, or name
-what you want to install. Repeating installation adds components; it does not
+integrated panel therefore opts into the island. Use `--mode complete` for all standard components, or name
+what you want to install (including `notifications`). Repeating installation adds components; it does not
 silently remove previously selected ones. To reduce a profile, uninstall safely
 and reinstall the desired selection.
 
@@ -139,7 +140,7 @@ before expecting the new QML to run.
 - Optional fonts: `~/.local/share/fonts/stark-shell/`.
 - Optional animation module: `~/.config/hypr/stark-shell-animations.lua`.
 
-Omarchy's 4.5 plugin CLI assumes `~/.config`; a non-default `XDG_CONFIG_HOME` is
+Omarchy's 4.6 plugin CLI assumes `~/.config`; a non-default `XDG_CONFIG_HOME` is
 rejected. Moving `XDG_STATE_HOME` is supported, but retain the same setting for
 updates and uninstall. Backups may contain private settings: keep state local,
 not in GitHub or a shared dotfiles repository.

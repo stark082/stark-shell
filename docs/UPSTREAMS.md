@@ -5,7 +5,7 @@ component it records repository, release/plugin version (or verified commit),
 license, modified files, purpose, dependencies, compatibility constraints and
 per-file source/output SHA256 hashes.
 
-The Omarchy baseline is package **4.5.0-3**. Native plugins advertise their own
+The Omarchy baseline is package **4.6.1-1**. Native plugins advertise their own
 versions independently of that package. Both are recorded. Source hashes are
 checked before applying patches with `--fuzz=0`; the final output hash is checked
 again afterward. A changed upstream is a compatibility conflict, not permission
@@ -27,6 +27,7 @@ to apply a fuzzy patch.
 | Wi-Fi QR | Omarchy wifiqr | Native panel embedding |
 | System Monitor | Harshith 1.5.3 | Native dashboard embedding |
 | Visualizer | Vyntaris commit in provenance file | Omarchy theme/lock services, CAVA fallback, media-window focus |
+| Notifications | Omarchy notifications 2.0.0 | Opt-in notification service and cards inside the Stark notch |
 
 Vyntaris visualizer, Bars, BarShape and Slant helper source were compared byte-for-byte to
 commit `967cdee5436b85e5a7ce8c6b300dddfddc820e03`. `BarShape.qml` includes later local

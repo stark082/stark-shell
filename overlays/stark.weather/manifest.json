@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.weather",
   "name": "Stark Weather",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Stark Shell contributors; Omarchy",
   "description": "Weather pill with detail popup",
   "kinds": [

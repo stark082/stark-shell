@@ -81,7 +81,7 @@ The first command opts out of notifications about OS updates. The uninstaller re
 
 ## Limits
 
-- Tested against Omarchy 4.5.0-3. The manager also checks Quickshell and Hyprland versions and specific host interfaces. A new version in the same family can still require review.
+- Tested against Omarchy 4.6.1-1. The manager also checks Quickshell and Hyprland versions and specific host interfaces. A new version in the same family can still require review.
 - Stark cannot freeze the rendering of an updated system Qt or Omarchy theme. Shared interface fingerprints defer Stark updates for review, and the existing live plugins continue using the installed host.
 - Plugin publication requires a Linux filesystem supporting atomic directory exchange on the same mount as the plugin directory. Symlinked or Git-managed prototype roots need manual review. Three-way text merging requires Git. The hook has no network or runtime dependency on the checkout.
 - The hook runs for the account that performs the official update. Another account or a package operation outside the Omarchy updater does not trigger it. A later explicit Stark check still compares the actual installed files.

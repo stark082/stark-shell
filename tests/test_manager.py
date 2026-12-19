@@ -30,13 +30,13 @@ elif name=='fc-match':
  print('Shantell Sans,Shantell Sans Light' if not os.environ.get('MOCK_FONT_FAIL') and (os.environ.get('MOCK_FONT_INSTALLED') or (home/'.local/share/fonts/stark-shell/Test.ttf').exists()) else 'DejaVu Sans')
 elif name=='quickshell': print('Quickshell 0.3.2')
 elif name=='hyprctl':
- if a==['version']: print('Hyprland '+os.environ.get('MOCK_HYPR_VERSION','0.56.2'))
+ if a==['version']: print('Hyprland '+os.environ.get('MOCK_HYPR_VERSION','0.57.2'))
  elif a==['configerrors']: print(os.environ.get('MOCK_HYPR_ERRORS',''))
  else: print('ok')
 elif name=='omarchy-shell':
  if os.environ.get('MOCK_FAIL_PING') and a==['shell','ping']: sys.exit(1)
  print('ok')
-elif a==['version']: print(os.environ.get('MOCK_OMARCHY_VERSION','4.5.0-3'))
+elif a==['version']: print(os.environ.get('MOCK_OMARCHY_VERSION','4.6.1-1'))
 elif a[:2]==['restart','shell']:
  marker=home/'reload-failed'
  if os.environ.get('MOCK_FAIL_RELOAD') and not marker.exists(): marker.touch();sys.exit(1)
@@ -148,7 +148,7 @@ class ManagerTests(unittest.TestCase):
         self.manager.uninstall(self.args(**changes))
 
     def dependencies(self, args):
-        version = stark.subprocess.CompletedProcess([], 0, stdout='4.5.0-3', stderr='')
+        version = stark.subprocess.CompletedProcess([], 0, stdout='4.6.1-1', stderr='')
         with patch.object(stark, 'run', side_effect=lambda args, **kw: version if args == ['omarchy','version'] else stark.subprocess.CompletedProcess([], 1, stdout='', stderr='')):
             return self.manager.dependencies(args)
 
@@ -186,7 +186,7 @@ class ManagerTests(unittest.TestCase):
         self.assertFalse(self.manager.state_path.exists())
 
     def test_unsupported_hyprland_refuses(self):
-        os.environ['MOCK_HYPR_VERSION']='0.57.0'
+        os.environ['MOCK_HYPR_VERSION']='0.58.0'
         with self.assertRaises(stark.Error): self.install()
 
     def test_dry_run_has_no_desktop_or_state_writes(self):

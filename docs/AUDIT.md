@@ -60,8 +60,17 @@ and restoration, activation checks, explicit reactivation and clearer output.
 Applying a new island font triggers a native shell restart even when plugin files
 are unchanged. Existing security checks and prototype protection remain in place.
 
-The current account has unmanaged prototype plugins and no managed receipt. A
-real dry run of standard+fonts refused stark.bar without changing the desktop.
+The account audited here had unmanaged prototype plugins and no managed receipt.
+A real dry run of standard+fonts refused stark.bar without changing the desktop.
 Read-only IPC outside the sandbox confirmed Omarchy shell availability and
-Hyprland 0.56.2. No candidate plugins were activated; clean-account or explicitly
-reviewed prototype migration approval is required before live acceptance.
+Hyprland 0.56.2. No candidate plugins were activated during that audit;
+clean-account or explicitly reviewed prototype migration approval is required
+before live acceptance.
+
+## Omarchy 4.6.1 merge follow-up — 2026-12-19
+
+The live Stark plugins were upgraded to the Omarchy 4.6.1 hybrids and verified
+against Omarchy 4.6.1-1, Quickshell 0.3.2 and Hyprland 0.57.2. The repository
+catalog now records those reviewed source/output hashes and transitions while
+keeping the prototype dock excluded from enrollment. Clean-account graphical
+acceptance remains required before stable publication.

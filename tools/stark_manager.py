@@ -239,7 +239,7 @@ class Manager:
         self.home = Path.home()
         self.config = Path(os.environ.get('XDG_CONFIG_HOME', str(self.home / '.config')))
         if self.config != self.home / '.config':
-            raise Error('Omarchy 4.5 plugin commands use ~/.config. Non-default XDG_CONFIG_HOME is not supported.')
+            raise Error('Omarchy 4.6 plugin commands use ~/.config. Non-default XDG_CONFIG_HOME is not supported.')
         self.state_dir = Path(os.environ.get('XDG_STATE_HOME', str(self.home / '.local/state'))) / 'stark-shell'
         self.state_path = self.state_dir / 'state.json'
         self.plugins = self.config / 'omarchy/plugins'
@@ -262,8 +262,8 @@ class Manager:
         if not shutil.which('pacman') or not shutil.which('omarchy'):
             raise Error('Automatic dependency installation requires an existing Arch/Omarchy system.')
         version = run(['omarchy', 'version']).stdout.strip()
-        if not re.fullmatch(r'4\.5\.\d+(?:-\d+)?', version):
-            raise Error(f'Unsupported Omarchy {version!r}; no dependency packages installed. Supported: 4.5.x.')
+        if not re.fullmatch(r'4\.6\.\d+(?:-\d+)?', version):
+            raise Error(f'Unsupported Omarchy {version!r}; no dependency packages installed. Supported: 4.6.x.')
         packages = sorted({PACKAGES[name] for name in missing})
         command = ['omarchy', 'pkg', 'add', *packages]
         print('Required package operation:', ' '.join(command))
@@ -323,12 +323,12 @@ class Manager:
         versions = {name: run(command).stdout.strip() for name, command in {
             'omarchy': ['omarchy', 'version'], 'quickshell': ['quickshell', '--version'],
             'hyprland': ['hyprctl', 'version']}.items()}
-        patterns = {'omarchy': r'^4\.5\.\d+(?:-\d+)?$', 'quickshell': r'Quickshell 0\.3\.2\b',
-                    'hyprland': r'Hyprland 0\.56\.\d+\b'}
+        patterns = {'omarchy': r'^4\.6\.\d+(?:-\d+)?$', 'quickshell': r'Quickshell 0\.3\.2\b',
+                    'hyprland': r'Hyprland 0\.57\.\d+\b'}
         for name, pattern in patterns.items():
             if not re.search(pattern, versions[name]):
                 raise Error(f'Unsupported {name}: {(versions[name].splitlines() or ["empty version response"])[0]}. '
-                            'This release supports Omarchy 4.5.x, Quickshell 0.3.2 and Hyprland 0.56.x only. See docs/UPDATING.md.')
+                            'This release supports Omarchy 4.6.x, Quickshell 0.3.2 and Hyprland 0.57.x only. See docs/UPDATING.md.')
         for relative, token in {
             'shell/Ui/BarWidget.qml': 'function setting',
             'shell/Commons/Style.qml': 'function duration',
@@ -481,7 +481,7 @@ class Manager:
                 print(label + ':', (result.stdout.strip().splitlines() or ['unavailable; check your desktop session'])[0])
             except (OSError, subprocess.SubprocessError):
                 print(label + ': unavailable; strict checks will run before installation')
-        print('Compatibility target: Omarchy 4.5.x / Quickshell 0.3.2 / Hyprland 0.56.x; exact source pins apply.')
+        print('Compatibility target: Omarchy 4.6.x / Quickshell 0.3.2 / Hyprland 0.57.x; exact source pins apply.')
         print('Existing managed components:', ', '.join(self.state().get('components', {})) or 'none')
         print('1 Minimal: visualizer only (hidden while media is paused)')
         print('2 Standard: island, launcher, calendar, visualizer')

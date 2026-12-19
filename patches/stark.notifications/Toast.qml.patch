@@ -8,7 +8,7 @@
    property bool expanded: false
    property bool sole: false                  // the only card on screen
    property bool paused: false
-@@ -225,8 +226,12 @@
+@@ -247,8 +248,12 @@
      height: body.height
      radius: Style.cornerRadius
      color: Commons.Color.notifications.background

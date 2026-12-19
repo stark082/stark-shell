@@ -12,13 +12,13 @@ lifecycle/bootstrap regressions, and Node media-focus cases when available.
 CI requires ShellCheck and also runs Ruff's Python correctness checks.
 No dependency download or live desktop configuration mutation is needed.
 
-Current local integration run: 67 Python tests and six media-focus cases passed.
-Package consistency passed (19 JSON files, 14 component blueprints and font hashes).
-All 14 components built against the installed Omarchy 4.5.0-3 sources and passed
-the native validator; Qt qmlformat parsed all 53 materialized QML files.
-Lua syntax, Python compilation, Python 3.10 grammar, and diff whitespace checks
-passed. ShellCheck 0.11.0 passed using an existing cached binary in /tmp.
-Ruff was unavailable locally; CI results are not claimed.
+Current local run for the Omarchy 4.6.1 merge (2026-12-19): 88 Python tests,
+six media-focus cases and 16 Bluetooth-event cases passed. Package consistency
+passed (22 JSON files, 15 component blueprints and font hashes), and all 15
+materialized components built against Omarchy 4.6.1-1 sources passed the native
+validator. Qt qmlformat parsed all 61 materialized QML files; Lua and Python
+syntax checks also passed. ShellCheck and Ruff were unavailable locally, so
+their CI results are not claimed.
 
 One test uses the actual bundled font files and real fc-cache/fc-match with a
 private Fontconfig configuration and cache inside temporary storage. Package

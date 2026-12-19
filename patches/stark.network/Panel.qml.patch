@@ -39,24 +39,24 @@
    moduleName: "omarchy.network"
    ipcTarget: "omarchy.network"
    // manageIpc: false so this panel can own the single IpcHandler the target
-@@ -349,7 +378,8 @@
-       internetPingLatency = -1
-       internetPingPacketLoss = 0
-       setScannerEnabled(false)
--    }
-+    }    if(root.opened && root.embedded)root.syncEmbedded()
-+    else if(!root.opened && Integration.Bridge.host)Integration.Bridge.host.extraClosed(root)
+@@ -390,6 +419,8 @@
+       // panel is already hidden.
+       if (!panel.visible) releaseScanner()
+     }
++    if (root.opened && root.embedded) root.syncEmbedded()
++    else if (!root.opened && Integration.Bridge.host) Integration.Bridge.host.extraClosed(root)
    }
  
    // When the passphrase prompt closes (Esc / Cancel / success) restore
-@@ -1109,8 +1139,9 @@
+@@ -1313,9 +1344,10 @@
      anchorItem: button
      owner: root
      bar: root.bar
 -    open: root.opened
 +    open: root.opened && !root.embedded
+     onVisibleChanged: if (!visible && !root.opened) root.releaseScanner()
      focusTarget: panel.loadedContent
-+    onLoadedContentChanged:if(root.opened && root.embedded)Qt.callLater(root.syncEmbedded)
++    onLoadedContentChanged: if (root.opened && root.embedded) Qt.callLater(root.syncEmbedded)
      contentWidth: panel.fittedContentWidth(Style.space(380))
      contentHeight: panel.fittedContentHeight(panel.loadedContentHeight)
  

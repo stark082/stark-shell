@@ -1,6 +1,6 @@
 --- Panel.qml
 +++ Panel.qml
-@@ -4,6 +4,7 @@
+@@ -3,6 +3,7 @@
  import qs.Commons as Commons
  import qs.Ui
  import "Model.js" as Model
@@ -8,7 +8,7 @@
  
  // The clock's calendar popup: a month grid with ISO week numbers, built to
  // sit beside the weather panel — same hero-over-detail composition, same
-@@ -17,6 +18,27 @@
+@@ -16,6 +17,27 @@
  // anchor against.
  Panel {
    id: root
@@ -36,7 +36,7 @@
    moduleName: "omarchy.clock"
    ipcTarget: "omarchy.clock"
    manageIpc: false
-@@ -93,6 +115,9 @@
+@@ -95,11 +117,23 @@
    readonly property int gutterWidth: Style.space(14)
  
    function open() {
@@ -45,8 +45,38 @@
 +      panel.loadedContent.parent = originalContentParent
      refresh()
      root.controller.show()
-     // Set after showing, not before: showing hands the popout coordinator
-@@ -255,11 +280,12 @@
++    // Set after showing, not before: showing hands the popout coordinator
++    // over, which closes whichever panel was open, and that close clears the
++    // shared flag. Deferring means the panel taking over always wins, while
++    // a handoff to a panel that does not manage the flag still leaves it
++    // cleared rather than stuck on.
++    Qt.callLater(function() {
++      if (root.opened) setCenterHoverRevealSuppressed(true)
++    })
+   }
+ 
+   function close() {
++    setCenterHoverRevealSuppressed(false)
+     // Dismissing the panel mid-edit would otherwise leave the inputs up,
+     // waiting behind a closed popup for the next time it opens.
+     if (root.editingLife) root.cancelEditingLife()
+@@ -115,6 +149,15 @@
+     if (root.bar && typeof root.bar.switchPanelFrom === "function")
+       return root.bar.switchPanelFrom(root.barIdentity, direction)
+     return false
++  }
++
++  // Summoning by hotkey moves no pointer, so a hover the bar was still
++  // holding must not keep the center indicators revealed behind the panel.
++  function setCenterHoverRevealSuppressed(value) {
++    if (root.bar && typeof root.bar.setCenterHoverRevealSuppressed === "function")
++      root.bar.setCenterHoverRevealSuppressed(value)
++    else if (root.bar && "centerHoverRevealSuppressed" in root.bar)
++      root.bar.centerHoverRevealSuppressed = value
+   }
+ 
+   function refresh() {
+@@ -246,11 +289,12 @@
      anchorItem: root.anchorItem
      owner: root.barIdentity
      bar: root.bar

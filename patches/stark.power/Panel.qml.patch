@@ -1,6 +1,6 @@
 --- Panel.qml
 +++ Panel.qml
-@@ -6,9 +6,40 @@
+@@ -5,9 +5,40 @@
  import qs.Commons as Commons
  import qs.Ui
  import "Model.js" as Model
@@ -41,7 +41,7 @@
    moduleName: "omarchy.power"
    ipcTarget: "omarchy.power"
    // manageIpc: false so this panel can own the single IpcHandler the target
-@@ -193,6 +224,7 @@
+@@ -321,6 +352,7 @@
    }
  
    onOpenedChanged: {
@@ -49,8 +49,8 @@
      if (opened) {
        if (!batteryPresent) {
          // Deferred: closing here writes the very property whose change
-@@ -207,6 +239,9 @@
-       profileIndex = idx >= 0 ? idx : 0
+@@ -339,6 +371,9 @@
+       focusRow = "profile"
        cursorActive = false
      }
 +  }
@@ -59,7 +59,7 @@
    }
  
    onBatteryPresentChanged: if (!batteryPresent) close()
-@@ -303,8 +338,9 @@
+@@ -471,8 +506,9 @@
      anchorItem: button
      owner: root
      bar: root.bar

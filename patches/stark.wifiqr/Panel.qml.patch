@@ -41,7 +41,7 @@
      var payload = {}
      try { payload = JSON.parse(payloadJson || "{}") || {} } catch (e) {}
      // The payload SSID titles the card during generation; the meta line the
-@@ -211,7 +222,8 @@
+@@ -227,7 +238,8 @@
    }
  
    OverlayWindow {
@@ -51,7 +51,7 @@
      WlrLayershell.namespace: "omarchy-network-qr"
  
      // Deep scrim: the floating code needs the backdrop to carry the contrast
-@@ -228,6 +240,8 @@
+@@ -244,6 +256,8 @@
  
      Item {
        id: keyCatcher

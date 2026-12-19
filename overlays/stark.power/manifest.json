@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.power",
   "name": "Stark Battery",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Stark Shell contributors; Omarchy",
   "description": "Battery, power profile, and system stats",
   "kinds": [

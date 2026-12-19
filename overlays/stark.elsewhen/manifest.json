@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stark.elsewhen",
   "name": "Stark World Clock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Stark Shell contributors; Jason Fried",
   "license": "MIT",
   "description": "A world clock for the Omarchy shell: the time in several cities at once, with a spinnable globe.",

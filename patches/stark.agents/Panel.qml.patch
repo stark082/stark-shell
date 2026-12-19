@@ -6,7 +6,13 @@
  import QtQuick.Controls
  import Quickshell
  import Quickshell.Io
-@@ -8,6 +9,36 @@
+@@ -6,11 +7,40 @@
+ import qs.Commons
+ import qs.Commons as Commons
+ import qs.Ui
+-import "../panels/elsewhen/Model.js" as Reorder
+-import "../panels/tailscale" as Tailscale
++import "../stark.elsewhen/Model.js" as Reorder
  
  Panel {
    id: root
@@ -38,39 +44,87 @@
 +    var host = Integration.Bridge.host
 +    host.openExtra(root)
 +    content.parent = host.extraSurface
-+    Qt.callLater(function(){ if (root.opened) content.forceActiveFocus() })
++    Qt.callLater(function(){ if (root.opened && root.openFocusItem) root.openFocusItem.forceActiveFocus() })
 +  }
    moduleName: "omarchy.agents"
    ipcTarget: "omarchy.agents"
    manageIpc: false
-@@ -873,7 +904,8 @@
-   implicitWidth: button.implicitWidth
-   implicitHeight: button.implicitHeight
- 
--  onOpenedChanged: if (opened) {
+@@ -2004,30 +2034,34 @@
+   // needs.
+   property Item pasteFieldItem: null
+   readonly property Item openFocusItem: addStage === "running" && addNeedsPaste && pasteFieldItem ? pasteFieldItem : panel.loadedContent
+-  onOpenedChanged: if (!opened) {
+-    openRefresh.stop()
+-    resetProviderDrag()
+-    makesOpenIndex = -1
+-  } else {
+-    deleteTarget = null
+-    if (addStage !== "running") {
+-      addStage = ""
+-      addProvider = ""
+-      addReauth = false
+-    }
+-    resetKeys()
+-    if (usage.enabledProviders.length === 0 && !checkProcess.running) checkProcess.running = true
+-    nowMs = Date.now()
+-    if (panelFlick) panelFlick.contentY = 0
+-    usage.reloadDefaults()
+-    // Defer the external usage/network refresh past the open animation so
+-    // spawning omarchy-agent-usage-update doesn't compete with rendering it.
+-    openRefresh.restart()
+-    // Whether a stopped model fits is as the engine last judged it; memory
+-    // freed since lets it start, so it's judged again.
+-    if (Object.keys(localModels).some(function(id) { return localModels[id].fits === false }))
+-      Util.execArgv(["omarchy-models", "status", "--write"])
+-    Qt.callLater(function() { if (root.openFocusItem) root.openFocusItem.forceActiveFocus() })
 +  onOpenedChanged: {
-+    if (opened) {
-     if (addStage !== "running") addStage = ""
-     resetKeys()
-     if (usage.enabledProviders.length === 0 && !checkProcess.running) checkProcess.running = true
-@@ -881,6 +913,9 @@
-     if (panelFlick) panelFlick.contentY = 0
-     usage.refreshLimits()
-     Qt.callLater(function() { if (panel.loadedContent) panel.loadedContent.forceActiveFocus() })
-+  }
++    if (!opened) {
++      openRefresh.stop()
++      resetProviderDrag()
++      makesOpenIndex = -1
++    } else {
++      deleteTarget = null
++      if (addStage !== "running") {
++        addStage = ""
++        addProvider = ""
++        addReauth = false
++      }
++      resetKeys()
++      if (usage.enabledProviders.length === 0 && !checkProcess.running) checkProcess.running = true
++      nowMs = Date.now()
++      if (panelFlick) panelFlick.contentY = 0
++      usage.reloadDefaults()
++      // Defer the external usage/network refresh past the open animation so
++      // spawning omarchy-agent-usage-update doesn't compete with rendering it.
++      openRefresh.restart()
++      // Whether a stopped model fits is as the engine last judged it; memory
++      // freed since lets it start, so it's judged again.
++      if (Object.keys(localModels).some(function(id) { return localModels[id].fits === false }))
++        Util.execArgv(["omarchy-models", "status", "--write"])
++      Qt.callLater(function() { if (root.openFocusItem) root.openFocusItem.forceActiveFocus() })
++    }
 +    if (root.opened && root.embedded) root.syncEmbedded()
 +    else if (!root.opened && Integration.Bridge.host) Integration.Bridge.host.extraClosed(root)
    }
  
-   Main {
-@@ -984,8 +1019,9 @@
+   Timer {
+@@ -2162,8 +2196,9 @@
      anchorItem: button
      owner: root
      bar: root.bar
 -    open: root.opened
 +    open: root.opened && !root.embedded
-     focusTarget: panel.loadedContent
+     focusTarget: root.openFocusItem
 +    onLoadedContentChanged: if (root.opened && root.embedded) Qt.callLater(root.syncEmbedded)
      contentWidth: panel.fittedContentWidth(Style.space(380))
      contentHeight: panel.fittedContentHeight(panel.loadedContentHeight, Style.space(860))
  
+@@ -3406,7 +3441,7 @@
+           onHovered: function(isHovered) { if (isHovered) root.hoverAt("localShare", section.providerIndex) }
+           onClicked: root.runLocalAction(section.local, "share")
+ 
+-          Tailscale.TailscaleIcon {
++          TailscaleIcon {
+             anchors.centerIn: parent
+             // The mark fills its box where a font glyph leaves padding around
+             // its ink, so it's drawn smaller to sit no larger than the pause.
